@@ -2589,7 +2589,7 @@ function film(q){let f=$('#yt');const m=$('#ytm'),k=H.gid+'/'+H.i;if(!m||!q||!q.
   const b=m.getBoundingClientRect();f.style.cssText=`left:${b.left}px;top:${b.top}px;width:${b.width}px;height:${b.height}px`}
 addEventListener('resize',()=>{if(H&&$('#ytm'))film(H.qs[H.i])});
 /* utwory: fragmenty z katalogu Apple */
-const lata4=rk=>{const o=[rk];for(const d of mix([-14,-11,-8,-5,-3,3,5,8,11,14])){const v=rk+d;if(o.length<4&&v>=1946&&v<=2026&&o.every(x=>Math.abs(x-v)>2))o.push(v)}return o.sort((a,b)=>a-b)};
+const lata4=rk=>{let o;do{o=[rk];for(const v of mix(Array.from({length:79},(_,i)=>1947+i)))if(o.length<4&&o.every(x=>Math.abs(x-v)>=9))o.push(v)}while(o.length<4);return o.sort((a,b)=>a-b)};
 const zloz=(t,rk,w)=>{const o=lata4(rk);return Object.assign({k:'abcd',q:`Z którego roku jest „${t}”?`,a:o.map(String),ok:[o.indexOf(rk)],f:`„${t}”: ${rk} rok.`},w)};
 function utwor(){const u=st.get('byly')||[],z=H.uz||(H.uz=[]);if(!H.dek||!H.dek.length)H.dek=mix([1950,1960,1970,1980,1990,2000,2010,2020]);const d=H.dek.pop();
   const k=mix(UTW.map((x,i)=>i).filter(i=>!z.includes(i)&&Math.max(1950,UTW[i][2]-UTW[i][2]%10)==d)).sort((a,b)=>u.lastIndexOf('J-'+a)-u.lastIndexOf('J-'+b))[0];
