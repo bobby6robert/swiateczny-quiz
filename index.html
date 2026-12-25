@@ -2559,8 +2559,10 @@ sni:["......#......","....#.#.#....",".....###.....",".#....#....#.","..#..###..
 /* dźwięki na TV */
 let ac;const nuta=(f,t,d,v)=>{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v||.16,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+d+.05)};
 const mel=(a,t)=>a.forEach((f,i)=>f&&nuta(f,i*t,t*1.9));
-const DZ={start:()=>mel([659,659,659,0,659,659,659,0,659,784,523,587,659],.17),pyt:()=>mel([523,784],.12),wynik:()=>mel([523,659,784,1047],.1),tik:()=>nuta(980,0,.08,.08),dolacz:()=>mel([784,1047],.09),koniec:()=>mel([523,523,523,698,880,784,698,880,1047],.18)};
+const DZ0={start:()=>mel([659,659,659,0,659,659,659,0,659,784,523,587,659],.17),pyt:()=>mel([523,784],.12),wynik:()=>mel([523,659,784,1047],.1),tik:()=>nuta(980,0,.08,.08),dolacz:()=>mel([784,1047],.09),koniec:()=>mel([523,523,523,698,880,784,698,880,1047],.18)};
 
+const dzT=n=>{if(C&&H)C.publish(T(H.code,'d'),JSON.stringify({n}))};
+const DZ={};Object.keys(DZ0).forEach(k=>DZ[k]=()=>{if(H&&H.zr=='T')dzT(k);else DZ0[k]()});
 function polacz(url,ok,zle){
   let done=false;const c=mqtt.connect(url,{connectTimeout:7000,reconnectPeriod:2000,keepalive:20,clean:true});
   const t=setTimeout(()=>{if(!done){done=true;c.end(true);zle()}},8000);
@@ -2583,11 +2585,12 @@ function tv(wznow){
 }
 function wroc(){if(H.ph=='q')pytaj();else{pokaz();plan()}}
 const NUTY={C:0,D:2,E:4,F:5,G:7,A:9,B:11};let muz=null;
-function cisza(){if(muz){const m=muz;muz=null;try{m.g.gain.setTargetAtTime(0,ac.currentTime,.05);setTimeout(()=>m.g.disconnect(),400)}catch(e){}clearTimeout(m.t)}}
-function graj(i,raz){cisza();if(!ac)return;if(ac.resume)ac.resume();const M=MEL[i],b=60/M[1],g=ac.createGain();g.gain.value=.5;g.connect(ac.destination);let t=ac.currentTime+.3;const t0=t;
+function cisza0(){if(muz){const m=muz;muz=null;try{m.g.gain.setTargetAtTime(0,ac.currentTime,.05);setTimeout(()=>m.g.disconnect(),400)}catch(e){}clearTimeout(m.t)}}
+const cisza=()=>{cisza0();if(H&&H.zr=='T')dzT('c')},graj=i=>{if(H&&H.zr=='T')dzT(i);else graj0(i)};
+function graj0(i,raz){cisza0();if(!ac)return;if(ac.resume)ac.resume();const M=MEL[i],b=60/M[1],g=ac.createGain();g.gain.value=.5;g.connect(ac.destination);let t=ac.currentTime+.3;const t0=t;
   M[2].split(' ').forEach(x=>{const[n,d]=x.split('/'),dl=(+d||1)*b;if(n!='-'){const m=/^([A-G])([#b]?)(\d?)$/.exec(n),f=440*Math.pow(2,(NUTY[m[1]]+(m[2]=='#'?1:m[2]=='b'?-1:0)+((m[3]||4)-4)*12-9)/12);
     [[1,.5],[2,.18],[3,.08]].forEach(([h,v])=>{const o=ac.createOscillator(),e=ac.createGain();o.frequency.value=f*h;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+.012);e.gain.exponentialRampToValueAtTime(.001,t+Math.max(.35,dl*1.25));o.connect(e);e.connect(g);o.start(t);o.stop(t+Math.max(.4,dl*1.3))})}t+=dl});
-  muz={g,t:raz?0:setTimeout(()=>graj(i,1),(t-t0+1.2)*1000)}}
+  muz={g,t:raz?0:setTimeout(()=>graj0(i,1),(t-t0+1.2)*1000)}}
 function film(q){let f=$('#yt');const m=$('#ytm'),k=H.gid+'/'+H.i;if(!m||!q||!q.yt){if(f)f.remove();return}
   if(f&&f.dataset.k!=k){f.remove();f=null}
   if(!f){f=document.createElement('iframe');f.id='yt';f.dataset.k=k;f.title='Teledysk';f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';f.src='https://www.youtube.com/embed/'+q.yt+'?autoplay=1&start=40&rel=0&playsinline=1&iv_load_policy=3';document.body.appendChild(f)}
@@ -2685,7 +2688,7 @@ function odbierz(t,b){
     if(m.t=='a'&&!/licz|txt/.test(q.k)&&!(id in H.ans)&&Number.isInteger(m.v)&&m.v>=0&&m.v<q.a.length&&(q.k=='kal'?q.d==id:q.k!='san'&&q.d!=id&&q.au!=id)){
       H.ans[id]={v:m.v,t:Math.min(1,(Date.now()-H.t0)/(H.dur*1000))};DZ.tik();
       pokaz();if(q.k=='kal'||H.pl.every(x=>x.id==q.d||x.id==q.au||x.id in H.ans)){clearTimeout(tmr);tmr=setTimeout(odslon,700/F)}return}}
-  if(H.pl[0].id==id){if(m.t=='z'&&/^[AYT]$/.test(m.v)){if(H.zr==m.v)return;H.zr=m.v;if(H.ph=='lobby')return proba();const c=H.qs[H.i];if(c&&c.src&&(H.ph=='q'||H.ph=='odp')){if(m.v=='A')zagraj(c.src);else cisza2()}return nadaj()}
+  if(H.pl[0].id==id){if(m.t=='z'&&/^[AYT]$/.test(m.v)){if(H.zr==m.v)return;cisza();H.zr=m.v;{const c=H.qs[H.i];if(c&&c.mel!=null&&H.ph=='q')graj(c.mel)}if(H.ph=='lobby')return proba();const c=H.qs[H.i];if(c&&c.src&&(H.ph=='q'||H.ph=='odp')){if(m.v=='A')zagraj(c.src);else cisza2()}return nadaj()}
     if(m.t=='d'&&m.ph==H.ph&&m.i==H.i){if(H.ph=='lobby'||H.ph=='koniec'){H.gra=GRY.some(g=>g[0]==m.g)?m.g:'mix';H.cz=0;if(H.gra=='lat4'){H.gra='lat';H.cz=1}}dalej()}
     if(m.t=='p'&&(H.ph=='odp'||H.ph=='tab')){H.pauza=true;clearTimeout(tmr);pokaz()}
     if(m.t=='x'&&H.ph!='lobby'&&m.i==H.i){cisza();cisza2();clearTimeout(tmr);H.ph='koniec';DZ.koniec();pokaz()}}
@@ -2777,11 +2780,11 @@ function tel(kod){
     st.set('imie',n);odPa();$('button').disabled=true;$('#bl').textContent='Łączę…';
     const s=st.get('tel');moj=s&&s.k==k?s.id:Math.random().toString(36).slice(2,12);
     polacz(BR[+k[0]],c=>{P=c;P.kod=k;let jest=false;const wej=()=>c.publish(T(k,'g/'+moj),JSON.stringify({t:'j',n}),{qos:1});
-      c.on('message',(t,b)=>{let m;try{m=JSON.parse(b.toString())}catch(e){return}S=m;
+      c.on('message',(t,b)=>{let m;try{m=JSON.parse(b.toString())}catch(e){return}if(t==T(k,'d')){if(S&&S.pl[0].id==moj){if(ac&&ac.state=='suspended')ac.resume();if(m.n=='c')cisza0();else if(Number.isInteger(m.n)&&MEL[m.n])graj0(m.n);else if(Object.keys(DZ0).includes(m.n))DZ0[m.n]()}return}S=m;
         if(m.pl.some(p=>p.id==moj)){if(!jest){jest=true;st.set('tel',{k,id:moj})}ekran()}
         else if(!jest&&m.pl.length>=10)bl('Gra ma już 10 graczy.')});
-      c.on('connect',()=>c.subscribe(T(k,'s'),{qos:1}));
-      c.subscribe(T(k,'s'),{qos:1},wej);
+      c.on('connect',()=>{c.subscribe(T(k,'s'),{qos:1});c.subscribe(T(k,'d'))});
+      c.subscribe(T(k,'s'),{qos:1},wej);c.subscribe(T(k,'d'));
       setTimeout(()=>{if(!jest&&!S){c.end(true);bl('Nie ma gry o tym kodzie. Sprawdź kod na telewizorze.')}},6000);
     },()=>bl('Brak połączenia. Sprawdź internet i spróbuj ponownie.'))};
 }
@@ -2794,7 +2797,7 @@ function proba(){if(!H||!H.prb||H.ph!='lobby')return;const st0=t=>{H.stan=t;cons
   if(H.pio)return gr();(async()=>{for(const x of [['Last Christmas','Wham!'],['Dancing Queen','ABBA'],['Jingle Bell Rock','Bobby Helms']]){const u=await szukaj(x[0],x[1]);if(u){H.pio=u;return gr()}}if(H.zr==z)st0('Telewizor nie łączy się z muzyką. Wybierz na telefonie inne źródło.')})()}
 function telGlos(){if(!pa)return;const x=zTel&&S&&S.pl[0].id==moj&&S.src;if(!x){pa.pause();pa.co='';return}if(pa.co!=x){pa.co=x;pa.src=x;pa.play().catch(()=>{pa.co=''})}}
 const ZRO=[['A','TV'],['Y','YouTube'],['T','Ten telefon']];let zrW=0;
-function odPa(){if(!pa){pa=new Audio();pa.loop=true}if(!pa.co){pa.src=CICHO;pa.play().catch(()=>{})}}
+function odPa(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}if(!pa){pa=new Audio();pa.loop=true}if(!pa.co){pa.src=CICHO;pa.play().catch(()=>{})}}
 function ekran(){
   const ja=S.pl.find(p=>p.id==moj),szef=S.pl[0].id==moj,kl=S.gid+'/'+S.i;if(!ja)return;const im=x=>esc((S.pl.find(p=>p.id==x)||{}).n||''),jaD=S.d==moj;
   const kon=S.ph=='odp'||S.ph=='tab',dal=szef?`<div class="szef"><button class="duzy" id="dal">Dalej</button>${S.pauza?'':'<button class="duzy cichy" id="pau">Zatrzymaj</button>'}<button class="lnk" id="kon">Zakończ i zmień grę</button></div>`:'';
