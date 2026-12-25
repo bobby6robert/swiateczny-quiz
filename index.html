@@ -55,6 +55,8 @@ button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}
 .lit{display:flex;justify-content:center;align-items:center;gap:.8vw}.lit b{display:grid;place-items:center;width:7.4vw;height:9.4vw;background:var(--krem);color:var(--ink);border-radius:1.4vh;font-size:6vw;line-height:1}
 .tor{display:grid;grid-auto-rows:1fr}.tor li{display:grid;grid-template-columns:15vw minmax(0,1fr);align-items:center;border-bottom:.4vh dashed #d98a8a;max-height:11vh}.tor span{font-weight:700;font-size:3vh;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tor div{position:relative;height:100%;margin-right:8vw;border-right:.8vh solid var(--zl)}.tor i{position:absolute;bottom:0;transition:left .25s linear;height:100%;max-height:9vh;width:7vw}.tor svg{height:100%;width:100%;display:block}
 #glos{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--zl);color:var(--ink);text-align:center;font-weight:800;font-size:4vh;padding:1.5vh}
+/* proba */
+.prob{margin-top:2vh;font-size:3vh}.prob b{color:var(--zl)}.prob #ytm{height:22vh;width:39vh;background:#000;border-radius:2vh;margin-bottom:1vh}
 /* telefon */
 .tel #app:has(#dzw){grid-template-rows:auto auto 1fr}#dzw{background:var(--dark);border-top:1px solid #a8434d;min-height:44px;font-size:16px;font-weight:700;padding:6px 16px}#dzw.wl{background:var(--zl);color:var(--ink)}
 .tel #app{grid-template-rows:auto 1fr;min-height:100vh;min-height:100dvh}
@@ -2573,8 +2575,8 @@ function tv(wznow){
   app.innerHTML='<main class="sr"><h1>Łączę z telefonami…</h1></main>';
   const old=wznow&&st.get('tv');let i=old?+old.code[0]:0,prob=0;
   const go=()=>polacz(BR[i],c=>{C=c;const code=old?old.code:i+Array.from({length:3},()=>'ACEHKLMNPRTWXY'[Math.random()*14|0]).join('');
-    H=old||{code,gid:Date.now(),ph:'lobby',pl:[],qs:[],i:-1,ans:{},got:{}};
-    C.on('message',odbierz);C.on('connect',nadaj);C.subscribe(T(code,'g/+'),{qos:1},()=>{old?wroc():pokaz()});
+    H=old||{code,gid:Date.now(),ph:'lobby',prb:1,zr:'A',pl:[],qs:[],i:-1,ans:{},got:{}};
+    C.on('message',odbierz);C.on('connect',nadaj);C.subscribe(T(code,'g/+'),{qos:1},()=>{old?wroc():(pokaz(),proba())});
   },()=>{prob++;if(old||prob>=BR.length){app.innerHTML='<main class="sr"><h1>Brak połączenia</h1><p>Sprawdź internet w telewizorze i spróbuj jeszcze raz.</p><button class="duzy" id="raz">Spróbuj ponownie</button></main>';$('#raz').onclick=()=>tv(wznow);$('#raz').focus()}else{i=(i+1)%BR.length;go()}});
   go();
 }
@@ -2593,7 +2595,8 @@ addEventListener('resize',()=>{if(H&&$('#ytm'))film(H.qs[H.i])});
 /* utwory: fragmenty z katalogu Apple */
 const lata4=rk=>{let o;do{o=[rk];for(const v of mix(Array.from({length:79},(_,i)=>1947+i)))if(o.length<4&&o.every(x=>Math.abs(x-v)>=9))o.push(v)}while(o.length<4);return o.sort((a,b)=>a-b)};
 const zloz=(t,rk,w)=>{const o=lata4(rk);return Object.assign({k:'abcd',q:`Z którego roku jest „${t}”?`,a:o.map(String),ok:[o.indexOf(rk)],f:`„${t}”: ${rk} rok.`},w)};
-function utwor(){const u=st.get('byly')||[],z=H.uz||(H.uz=[]);if(!H.dek||!H.dek.length)H.dek=mix([1950,1960,1970,1980,1990,2000,2010,2020]);const d=H.dek.pop();if(!H.reg||!H.reg.length)H.reg=mix(['P','E','S']);const rg=H.reg.pop(),dk=i=>Math.max(1950,UTW[i][2]-UTW[i][2]%10);
+function utwor(){if(H.zr=='Y'){const u=st.get('byly')||[],z=H.uy||(H.uy=[]),k=mix(ROK.map((_,i)=>i)).filter(i=>!z.includes(i)).sort((a,b)=>u.lastIndexOf('Q-'+a)-u.lastIndexOf('Q-'+b))[0];if(k==null){H.uy=[];return utwor()}z.push(k);const x=ROK[k];return zloz(x[1],x[3],{id:'Q-'+k,yt:x[0],mp:0,src:0})}
+  const u=st.get('byly')||[],z=H.uz||(H.uz=[]);if(!H.dek||!H.dek.length)H.dek=mix([1950,1960,1970,1980,1990,2000,2010,2020]);const d=H.dek.pop();if(!H.reg||!H.reg.length)H.reg=mix(['P','E','S']);const rg=H.reg.pop(),dk=i=>Math.max(1950,UTW[i][2]-UTW[i][2]%10);
   const k=mix(UTW.map((x,i)=>i).filter(i=>!z.includes(i)&&UTW[i][3]==rg)).sort((a,b)=>Math.abs(dk(a)-d)-Math.abs(dk(b)-d)||u.lastIndexOf('J-'+a)-u.lastIndexOf('J-'+b))[0];
   if(k==null){H.uz=[];return utwor()}z.push(k);const[t,w,rk]=UTW[k];return zloz(t,rk,{id:'J-'+k,mp:[t,w],src:0,yt:0})}
 let au=null,nrJ=0,bezSieci=0;const CICHO='data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA==';
@@ -2681,7 +2684,8 @@ function odbierz(t,b){
     if(m.t=='a'&&!/licz|txt/.test(q.k)&&!(id in H.ans)&&Number.isInteger(m.v)&&m.v>=0&&m.v<q.a.length&&(q.k=='kal'?q.d==id:q.k!='san'&&q.d!=id&&q.au!=id)){
       H.ans[id]={v:m.v,t:Math.min(1,(Date.now()-H.t0)/(H.dur*1000))};DZ.tik();
       pokaz();if(q.k=='kal'||H.pl.every(x=>x.id==q.d||x.id==q.au||x.id in H.ans)){clearTimeout(tmr);tmr=setTimeout(odslon,700/F)}return}}
-  if(H.pl[0].id==id){if(m.t=='d'&&m.ph==H.ph&&m.i==H.i){if(H.ph=='lobby'||H.ph=='koniec')H.gra=GRY.some(g=>g[0]==m.g)?m.g:'mix';dalej()}
+  if(H.pl[0].id==id){if(m.t=='z'&&H.ph=='lobby'&&H.prb){H.zr={A:'Y',Y:'T',T:'A'}[H.zr];return proba()}if(m.t=='y'&&H.prb){H.prb=0;cisza2();return pokaz()}
+    if(m.t=='d'&&m.ph==H.ph&&m.i==H.i){if(H.ph=='lobby'||H.ph=='koniec')H.gra=GRY.some(g=>g[0]==m.g)?m.g:'mix';dalej()}
     if(m.t=='p'&&(H.ph=='odp'||H.ph=='tab')){H.pauza=true;clearTimeout(tmr);pokaz()}
     if(m.t=='x'&&H.ph!='lobby'&&m.i==H.i){cisza();cisza2();clearTimeout(tmr);H.ph='koniec';DZ.koniec();pokaz()}}
 }
@@ -2706,7 +2710,7 @@ function pytaj(){const q=H.qs[H.i];H.ph='q';H.ans={};H.got={};H.cnt={};H.met=[];
   if(q.k=='kto'){q.ids=H.pl.map(p=>p.id);q.a=H.pl.map(p=>p.n)}
   if(q.k=='kal'){const o=H.pl.filter(p=>p.id!=q.d);q.ids=o.map(p=>p.id);q.a=o.map(p=>p.n).concat('Nikt nie zgadł')}
   const b=(st.get('byly')||[]).filter(x=>x!=q.id);b.push(q.id);st.set('byly',b.slice(-1500));
-  cisza2();if(q.src)zagraj(q.src)
+  cisza2();if(q.src&&H.zr!='T')zagraj(q.src)
   if(H.gra=='lat')H.qs.push(Object.assign(utwor(),{r:0,n:H.i+1,T:q.T,O:q.O,ile:0,ilr:1}));{const nx=H.qs[H.i+1];if(nx&&nx.mp&&!nx.src)laduj(nx)}
   if(q.mel!=null)graj(q.mel);else if(!q.yt&&!q.mp)DZ.pyt();pokaz();clearTimeout(tmr);tmr=setTimeout(odslon,H.dur*1000+500)}
 function odslon(){if(H.ph!='q')return;const q=H.qs[H.i],pkt1=a=>H.gra=='lat'?1:500+Math.round((1-a.t)*50)*10;H.got={};cisza();
@@ -2721,6 +2725,7 @@ function odslon(){if(H.ph!='q')return;const q=H.qs[H.i],pkt1=a=>H.gra=='lat'?1:5
 function nadaj(){if(!C||!H)return;const q=H.qs[H.i],s={gid:H.gid,ph:H.ph,i:H.i,pl:H.pl,odp:Object.keys(H.ans),pauza:!!H.pauza};
   if(q){s.au=q.au;s.T=q.T;s.O=q.O;s.nr=q.r+1;s.d=q.d;s.k=q.k;s.z=q.pok?q.z:0;s.gt=q.gt;if((H.ph=='q'||H.ph=='odp')&&q.src)s.src=q.src;s.e=q.gt?q.e:0;if(q.k=='rys')s.sl=q.a[q.ok[0]];if(q.k=='kal')s.sl=q.sl;
     if(H.ph=='q'||H.ph=='odp'){s.q=q.q;s.a=q.a;s.m=q.m;if(H.ph=='odp'&&q.w!=null)s.w=q.w;s.dur=H.dur}if(H.ph=='odp'){s.ok=q.ok;s.got=H.got}}
+  s.zr=H.zr;if(H.ph=='lobby'&&H.prb){s.prb=1;if(H.zr=='T')s.src=H.src}
   C.publish(T(H.code,'s'),JSON.stringify(s),{qos:1,retain:true});st.set('tv',Object.assign({},H,{czas:Date.now()}))}
 function maluj(){const c=$('#pl');if(!c)return;const g=c.getContext('2d');g.fillStyle='#fff6e6';g.fillRect(0,0,1000,1000);g.lineWidth=14;g.lineCap=g.lineJoin='round';g.strokeStyle='#3a0d12';
   for(const l of RY){g.beginPath();g.moveTo(l[0],l[1]);g.lineTo(l[0]+.1,l[1]);for(let i=2;i+1<l.length;i+=2)g.lineTo(l[i],l[i+1]);g.stroke()}}
@@ -2729,7 +2734,7 @@ function pokaz(){
   nadaj();clearInterval(sek);const q=H.qs[H.i],kto=q&&q.d&&H.pl.find(p=>p.id==q.d);let h='';const G=x=>H.pl.find(p=>p.id==x);
   if(H.ph=='lobby'){const url=location.href.split('#')[0]+'#'+H.code,qr=qrcode(0,'M');qr.addData(url);qr.make();
     h=`<main class="lob"><section class="qr"><div>${qr.createSvgTag({cellSize:4,margin:2,scalable:true})}</div><p>Zeskanuj aparatem w telefonie</p><p class="kod">Kod: <b>${H.code}</b></p></section>
-    <section><h1>Świąteczne gry</h1><p class="pod">${H.pl.length?esc(H.pl[0].n)+' wybiera grę na swoim telefonie, gdy będą wszyscy.':'Każdy gracz potrzebuje telefonu. Pierwsza osoba zostaje prowadzącym.'}</p><ul class="gr">${H.pl.map(p=>`<li>${bomb(p)}<span>${esc(p.n)}</span></li>`).join('')||'<li class="pus">Czekam na graczy…</li>'}</ul></section></main>`}
+    <section><h1>Świąteczne gry</h1><p class="pod">${H.pl.length?esc(H.pl[0].n)+' wybiera grę na swoim telefonie, gdy będą wszyscy.':'Każdy gracz potrzebuje telefonu. Pierwsza osoba zostaje prowadzącym.'}</p><ul class="gr">${H.pl.map(p=>`<li>${bomb(p)}<span>${esc(p.n)}</span></li>`).join('')||'<li class="pus">Czekam na graczy…</li>'}</ul>${H.prb?`<div class="prob">${H.zr=='Y'?'<div id="ytm"></div>':''}<p><b>Próba dźwięku.</b> <span id="stan">${H.stan||''}</span></p></div>`:''}</section></main>`}
   if(H.ph=='pisz')h=`<main class="pisz"><h1>Odpowiedzcie anonimowo</h1><p class="pod">Każdy ma na telefonie swoje pytanie. Wpiszcie prawdziwą odpowiedź i kilka zmyślonych. Nikt nie zobaczy, czyje są.</p><ul class="gr">${H.pl.map(p=>`<li>${bomb(p)}<span>${esc(p.n)}: ${H.rod.filter(x=>x.au==p.id).length}</span></li>`).join('')}</ul><p class="pod">Gotowych pytań: ${H.rod.length}. ${esc(H.pl[0].n)} zaczyna grę na telefonie.</p></main>`;
   if(H.ph=='runda')h=`<main class="sr"><p class="pod">${q.ilr>1?`Runda ${q.r+1} z ${q.ilr}`:'Zaczynamy'}</p><h1 class="ogr">${q.T}</h1><p class="pod">${q.O}</p></main>`;
   if(H.ph=='kto'&&q.pok)h=`<main class="pyt"><h1>${q.z}</h1><canvas id="gr" class="szer" width="1600" height="720"></canvas></main>`;
@@ -2752,7 +2757,7 @@ function pokaz(){
   if(H.ph=='tab'||H.ph=='koniec'){const r=rank(H.pl),mx=Math.max(1,r[0].s),w=r.filter(p=>p.s==r[0].s).map(p=>p.n);
     h=`<main class="tab"><h1>${H.ph=='tab'?'Wyniki po rundzie '+(q.r+1):r[0].s?(w.length>1?'Remis: ':'Wygrywa ')+esc(w.join(' i ')):'Koniec gry'}</h1><ol>${r.map(p=>`<li><b>${miejsce(r,p)}</b>${bomb(p)}<span>${esc(p.n)}</span><div><i style="width:${p.s/mx*100}%;background:${KOL[p.c]}"></i></div><strong>${pkt(p.s)}</strong></li>`).join('')}</ol>${H.ph=='koniec'?`<p class="pod">${esc(H.pl[0].n)} może wybrać następną grę na telefonie.</p>`:''}</main>`}
   document.body.className=(/lobby|runda/.test(H.ph)||H.ph=='kto'&&!q.pok)?'tv':'tv gra';
-  app.innerHTML=h;maluj();film(q);
+  app.innerHTML=h;maluj();film(H.ph=='lobby'?(H.prb&&H.zr=='Y'?{yt:'E8gmARGvPlI'}:0):q);
   if(H.ph=='q'){let last=99;const f=()=>{const s=Math.max(0,Math.ceil(H.dur-(Date.now()-H.t0)/1000)),e=$('#sek');if(e)e.textContent=s;if(s<=5&&s<last&&s>0&&last!=99&&q.mel==null&&!q.yt&&!q.mp)DZ.tik();last=s};f();sek=setInterval(f,200)}
 }
 addEventListener('keydown',()=>{if(H&&au&&au.gra&&au.paused)odblok()},true);
@@ -2781,13 +2786,19 @@ function tel(kod){
 }
 const slij=o=>P.publish(T(P.kod,'g/'+moj),JSON.stringify(Object.assign({gid:S.gid,i:S.i},o)),{qos:1});
 let klik=0,klT=null,pa=null,zTel=false;
+function proba(){if(!H||!H.prb||H.ph!='lobby')return;const st0=t=>{H.stan=t;const e=$('#stan');if(e)e.textContent=t};cisza2();
+  if(H.zr=='Y'){st0('Piosenka leci z YouTube. Jeśli film stoi, naciśnij OK na pilocie.');return pokaz()}
+  st0('Pobieram piosenkę…');pokaz();const z=H.zr,gr=()=>{if(!H.prb||H.zr!=z||H.ph!='lobby')return;H.src=H.pio;pokaz();if(z=='T')return st0('Piosenka leci z telefonu prowadzącego.');zagraj(H.pio);
+    setTimeout(()=>{if(H.prb&&H.zr==z)st0(au.paused?'Telewizor zablokował dźwięk. Naciśnij OK na pilocie.':au.currentTime>0?'Telewizor gra piosenkę. Nie słychać? Podgłośnij go pilotem.':'Telewizor nie może odtworzyć tej piosenki.')},4000)};
+  if(H.pio)return gr();(async()=>{for(const x of [['Last Christmas','Wham!'],['Dancing Queen','ABBA'],['Jingle Bell Rock','Bobby Helms']]){const u=await szukaj(x[0],x[1]);if(u){H.pio=u;return gr()}}if(H.zr==z)st0('Telewizor nie łączy się z muzyką. Naciśnij „Nie słyszę” na telefonie.')})()}
 function telGlos(){if(!pa)return;const x=zTel&&S&&S.src;if(!x){pa.pause();pa.co='';return}if(pa.co!=x){pa.co=x;pa.src=x;pa.play().catch(()=>{pa.co=''})}}
 function ekran(){
   const ja=S.pl.find(p=>p.id==moj),szef=S.pl[0].id==moj,kl=S.gid+'/'+S.i;if(!ja)return;const im=x=>esc((S.pl.find(p=>p.id==x)||{}).n||''),jaD=S.d==moj;
   const kon=S.ph=='odp'||S.ph=='tab',dal=szef?`<div class="szef"><button class="duzy" id="dal">Dalej</button>${S.pauza?'':'<button class="duzy cichy" id="pau">Zatrzymaj</button>'}<button class="lnk" id="kon">Zakończ i zmień grę</button></div>`:'';
   const menu=szef?`<div class="menu">${GRY.map((g,i)=>`<button class="duzy ${i?'cichy':''}" data-g="${g[0]}" ${S.pl.length<2&&/rys|kal|rod/.test(g[0])?'disabled':''}>${g[1]}</button>`).join('')}</div>`:'';
   let h='';const wyb=wys&&wys.kl==kl?wys.v:null,da=wyb!=null||S.odp.includes(moj);
-  if(S.ph=='lobby')h=`<div class="sr"><h1>${szef?'W co gramy?':'Jesteś w grze'}</h1><p>${szef?'Gdy wszyscy będą na telewizorze, wybierz grę.':'Czekamy na start. Patrz na telewizor.'}</p>${menu}</div>`;
+  if(S.ph=='lobby'&&S.prb&&szef)h=`<div class="sr"><h1>Słyszysz piosenkę?</h1><p>${{A:'Powinna lecieć z telewizora.',Y:'Teraz próbujemy z YouTube na telewizorze.',T:'Teraz leci z tego telefonu. Podgłośnij go.'}[S.zr]}</p><div class="szef"><button class="duzy" id="tak">Tak, słyszę</button><button class="duzy cichy" id="nie">Nie słyszę</button></div></div>`;
+  else if(S.ph=='lobby')h=`<div class="sr"><h1>${szef?'W co gramy?':'Jesteś w grze'}</h1><p>${szef?'Gdy wszyscy będą na telewizorze, wybierz grę.':'Czekamy na start. Patrz na telewizor.'}</p>${menu}</div>`;
   if(S.ph=='pisz')h=`<form id="np"><h2>Odpowiedz na pytanie</h2><textarea id="n0" maxlength="90" rows="3" aria-label="Pytanie, można je zmienić"></textarea><button type="button" class="lnk" id="inne">Losuj inne pytanie</button><label for="n1">Prawdziwa odpowiedź</label><input id="n1" maxlength="40" autocomplete="off"><label for="n2">Zmyślone odpowiedzi (co najmniej jedna)</label><input id="n2" maxlength="40" autocomplete="off"><input id="n3" maxlength="40" autocomplete="off" aria-label="Druga zła odpowiedź"><input id="n4" maxlength="40" autocomplete="off" aria-label="Trzecia zła odpowiedź"><p id="ni" role="status"></p><button class="duzy">Dodaj odpowiedzi</button>${szef?'<button type="button" class="duzy cichy" id="dal">Zaczynamy grę</button>':''}</form>`;
   if(S.ph=='runda')h=`<div class="sr"><h1>${S.T}</h1><p>${S.O}</p></div>`;
   if(S.ph=='kto'&&S.z)h=`<div class="sr"><h1>Patrz na TV!</h1><p>${S.z}. Masz tylko chwilę.</p></div>`;
@@ -2804,11 +2815,13 @@ function ekran(){
   if(S.ph=='odp'){const g=S.got[moj]||0,o=S.odp.includes(moj),t=S.k=='san'?'':S.w!=null?'Dobra odpowiedź: '+esc(S.w):S.k=='kal'?'Hasło: '+esc(S.sl):(S.k=='kto'?'Większość wskazała: ':'Dobra odpowiedź: ')+esc(S.ok.map(i=>S.a[i]).join(', ')||'nikogo');
     h=`<div class="sr ${g?'dob':''}"><h1>${g?'+'+g:S.k=='kal'||S.k=='san'||jaD||S.au==moj?'0':o?'Nie tym razem':'Bez odpowiedzi'}</h1><p>${t}</p>${S.pauza&&!szef?'<p>Krótka przerwa.</p>':''}${dal}</div>`}
   if(S.ph=='tab'||S.ph=='koniec'){const m=miejsce(S.pl,ja);h=`<div class="sr"><p>${S.ph=='koniec'?'Koniec gry':'Po rundzie '+S.nr}</p><h1>${m}. miejsce</h1><p>${pkt(ja.s)}</p>${S.ph=='koniec'?menu:dal}</div>`}
-  const cale=`<header>${bomb(ja)}<b>${esc(ja.n)}</b><span>${pkt(ja.s)}</span></header>${szef?`<button id="dzw" class="${zTel?'wl':''}">${zTel?'Muzyka gra z tego telefonu. Wyłącz':'Nie słychać TV? Graj muzykę z telefonu'}</button>`:''}<main>${h}</main>`;
+  const cale=`<header>${bomb(ja)}<b>${esc(ja.n)}</b><span>${pkt(ja.s)}</span></header>${szef&&!S.prb?`<button id="dzw" class="${zTel?'wl':''}">${zTel?'Muzyka gra z tego telefonu. Wyłącz':'Nie słychać TV? Graj muzykę z telefonu'}</button>`:''}<main>${h}</main>`;
   telGlos();if(cale+kl==ost)return;ost=cale+kl;app.innerHTML=cale;clearInterval(klT);
   if(S.ph=='odp'&&navigator.vibrate&&S.got[moj])navigator.vibrate(120);
   app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{wys={kl,v:+b.dataset.v};slij({t:'a',v:wys.v});ekran()});
   app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{app.querySelectorAll('[data-g]').forEach(x=>x.disabled=true);slij({t:'d',ph:S.ph,g:b.dataset.g})});
+  if($('#tak'))$('#tak').onclick=e=>{e.target.disabled=true;slij({t:'y'})};
+  if($('#nie'))$('#nie').onclick=e=>{e.target.disabled=true;zTel=S.zr=='Y';if(zTel){if(!pa){pa=new Audio();pa.loop=true}pa.src=CICHO;pa.co='';pa.play().catch(()=>{})}slij({t:'z'})};
   if($('#dzw'))$('#dzw').onclick=()=>{zTel=!zTel;if(!pa){pa=new Audio();pa.loop=true;pa.src=CICHO;pa.play().catch(()=>{})}telGlos();ekran()};
   if($('#dal'))$('#dal').onclick=e=>{const b=e.target;b.disabled=true;setTimeout(()=>b.disabled=false,2500);slij({t:'d',ph:S.ph})};
   if($('#pau'))$('#pau').onclick=()=>slij({t:'p'});if($('#kon'))$('#kon').onclick=()=>slij({t:'x'});
