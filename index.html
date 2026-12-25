@@ -44,6 +44,7 @@ button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}
 .gra .pyt h1{font-size:7.2vh}.gra .odp li{font-size:5vh}.gra .odp.kto li{font-size:4vh}.gra .pyt header,.gra .pyt footer{font-size:3.6vh}.gra .odp.pf li{font-size:8vh}.gra .pf li>b{display:none}.gra .odp.pf li{grid-template-columns:minmax(0,1fr) auto}
 .gra .odp em .bom{font-size:2.8vh}.gra .tab li{font-size:3.4vh;margin:.6vh 0}.gra .tab li .bom{font-size:2.4vh}
 /* gry */
+.pisz{align-self:center}
 .srodek{display:grid;gap:1.4vh;min-height:0}.srodek>.fale{height:7vh}.srodek:has(.fale){grid-template-rows:auto 1fr}
 .fale{display:flex;align-items:flex-end;gap:.6vw}.fale i{flex:1;height:100%;background:var(--zl);border-radius:.6vh;transform-origin:50% 100%;animation:fl .8s ease-in-out infinite alternate}@keyframes fl{from{transform:scaleY(.12)}}
 .rys{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2vw;height:45vh}.rys canvas{height:45vh;width:45vh;border-radius:2vh;display:block}.rys .odp{grid-template-columns:1fr;grid-auto-rows:1fr}.gra .rys .odp li{font-size:4.4vh}
@@ -61,6 +62,7 @@ button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}
 .pad button{border-radius:18px;padding:8px 16px;font-size:22px;font-weight:700;line-height:1.15;color:#fff;display:flex;align-items:center;gap:14px;text-align:left;min-height:60px;overflow-wrap:anywhere}.pad b{font-size:38px}.pad:not(.abcd) button{justify-content:center;text-align:center}.pad.pf button{font-size:38px}.pad button:active{transform:scale(.97)}
 .tel .wej{grid-row:1/-1;display:block;padding-top:calc(120px + 20px);background:var(--dzian) repeat-x 50% 0/auto 120px}
 .wej form{display:grid;gap:8px;margin-top:18px;max-width:440px}.wej label{font-weight:700}.wej input{height:56px;border:0;border-radius:14px;padding:0 16px;font-size:22px;background:var(--krem);color:var(--ink);width:100%}#kod{text-transform:uppercase}#bl{min-height:1.4em;color:var(--zl);font-weight:700}
+#np{display:grid;gap:8px;align-content:start}#np label{font-weight:700;font-size:16px}#np input{height:50px;border:0;border-radius:12px;padding:0 14px;font-size:18px;background:var(--krem);color:var(--ink);width:100%}#ni{min-height:1.4em;color:var(--zl);font-weight:700;font-size:17px}
 #wp{display:grid;gap:14px;align-content:start}#wp input{height:64px;border:0;border-radius:14px;padding:0 16px;font-size:30px;font-weight:700;background:var(--krem);color:var(--ink);width:100%}#wi{min-height:1.4em;color:var(--zl);font-weight:700}.lt{font-size:34px;font-weight:800;letter-spacing:.14em;color:var(--zl);text-align:center}
 body.tel{-webkit-user-select:none;user-select:none}.tel input{-webkit-user-select:text;user-select:text}.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px auto 0;max-width:400px}.menu .duzy:first-child{grid-column:1/-1}.menu .duzy{font-size:18px;line-height:1.15;min-height:56px;padding:6px 10px}.lnk{background:none;text-decoration:underline;min-height:44px;font-size:17px}
 #gaz{border-radius:32px;background:var(--krem);color:var(--ink);display:grid;place-content:center;touch-action:none;font-weight:800;font-size:34px}#gaz b{font-size:110px;line-height:1}
@@ -2508,6 +2510,7 @@ const FLA=[["🇳🇴",["Norwegia","Islandia","Dania","Finlandia"]],["🇮🇪",
 const RZE=[["🎁","Prezent"],["🔔","Dzwonek"],["⭐","Gwiazda"],["🕯️","Świeca"],["🍎","Jabłko"],["🐟","Ryba"],["⛄","Bałwan"],["🎅","Mikołaj"],["🦌","Renifer"],["🎄","Choinka"],["🧦","Skarpety"],["🍪","Ciastko"],["🔑","Klucz"],["☂️","Parasol"],["🎈","Balon"],["🐱","Kot"],["⚽","Piłka"],["🍋","Cytryna"]];
 const LICZ=[["🦌","renifery","reniferów"],["🎁","prezenty","prezentów"],["🎄","choinki","choinek"],["⛄","bałwany","bałwanów"]];
 GRY.splice(2,0,["gra","Obrazki"]);
+GRY.splice(1,0,["rod","Nasza rodzina"]);
 </script><script>{
 const $=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -2626,15 +2629,17 @@ function odbierz(t,b){
       p={id,n,s:0,c:KOL.findIndex((x,i)=>!H.pl.some(y=>y.c==i))};H.pl.push(p);DZ.dolacz()}
       if(H.ph=='q'&&/rys|san/.test(H.qs[H.i].k)){nadaj();return}return pokaz()}
   if(!p)return;const q=H.qs[H.i];
+  if(m.t=='n'&&H.ph=='pisz'){const c=x=>String(x||'').trim().slice(0,90),a=(Array.isArray(m.a)?m.a:[]).slice(0,4).map(x=>c(x).slice(0,40)).filter(Boolean);
+    if(!c(m.q)||a.length<2||H.rod.length>=40||H.rod.some(x=>x.au==id&&x.q==c(m.q)))return;H.rod.push({q:c(m.q),a,au:id});DZ.dolacz();return pokaz()}
   if(H.ph=='q'&&m.i==H.i){
     if(m.t=='r'&&q.d==id&&Array.isArray(m.p)&&RY.length<6000){if(m.c)RY=[];const pt=m.p.filter(Number.isFinite).map(v=>Math.max(0,Math.min(1000,v)));if(m.n||!RY.length)RY.push(pt);else{const l=RY[RY.length-1];pt.forEach(v=>l.push(v))}return maluj()}
     if(m.t=='k'&&q.k=='san'){const c=Math.max(0,Math.min(META,m.c|0)),o=H.cnt[id]||0;if(c>o){H.cnt[id]=c;const e=$('[data-s="'+id+'"]');if(e)e.style.left=c/META*100+'%';
       if(c==META){H.met.push(id);DZ.dolacz();if(H.met.length==1||H.met.length==H.pl.length){clearTimeout(tmr);tmr=setTimeout(odslon,H.met.length==H.pl.length?500:3500)}}}return}
     if(m.t=='w'&&!(id in H.ans)){let v;if(q.k=='licz'){v=Number(m.v);if(!Number.isFinite(v)||Math.abs(v)>1e9)return}else if(q.k=='txt'){if(rowne(m.v)!=rowne(q.w))return;v=q.w}else return;
       H.ans[id]={v,t:Math.min(1,(Date.now()-H.t0)/(H.dur*1000))};DZ.tik();pokaz();if(H.pl.every(x=>x.id in H.ans)){clearTimeout(tmr);tmr=setTimeout(odslon,700/F)}return}
-    if(m.t=='a'&&!/licz|txt/.test(q.k)&&!(id in H.ans)&&Number.isInteger(m.v)&&m.v>=0&&m.v<q.a.length&&(q.k=='kal'?q.d==id:q.k!='san'&&q.d!=id)){
+    if(m.t=='a'&&!/licz|txt/.test(q.k)&&!(id in H.ans)&&Number.isInteger(m.v)&&m.v>=0&&m.v<q.a.length&&(q.k=='kal'?q.d==id:q.k!='san'&&q.d!=id&&q.au!=id)){
       H.ans[id]={v:m.v,t:Math.min(1,(Date.now()-H.t0)/(H.dur*1000))};DZ.tik();
-      pokaz();if(q.k=='kal'||H.pl.every(x=>x.id==q.d||x.id in H.ans)){clearTimeout(tmr);tmr=setTimeout(odslon,700/F)}return}}
+      pokaz();if(q.k=='kal'||H.pl.every(x=>x.id==q.d||x.id==q.au||x.id in H.ans)){clearTimeout(tmr);tmr=setTimeout(odslon,700/F)}return}}
   if(H.pl[0].id==id){if(m.t=='d'&&m.ph==H.ph&&m.i==H.i){if(H.ph=='lobby'||H.ph=='koniec')H.gra=GRY.some(g=>g[0]==m.g)?m.g:'mix';dalej()}
     if(m.t=='p'&&(H.ph=='odp'||H.ph=='tab')){H.pauza=true;clearTimeout(tmr);pokaz()}
     if(m.t=='x'&&H.ph!='lobby'&&m.i==H.i){cisza();clearTimeout(tmr);H.ph='koniec';DZ.koniec();pokaz()}}
@@ -2643,7 +2648,9 @@ function plan(){clearTimeout(tmr);const s={runda:5,kto:6,odp:9,tab:8}[H.ph];if(s
 function dalej(){
   clearTimeout(tmr);H.pauza=false;if(H.ph=='q')return;
   const wejdz=()=>{if((H.qs[H.i].d||H.qs[H.i].pok)&&H.ph!='kto'){H.ph='kto';H.ans={};H.got={};pokaz();plan()}else pytaj()};
-  if(H.ph=='lobby'||H.ph=='koniec'){if(!H.pl.length)return;H.pl.forEach(p=>p.s=0);H.gra=H.gra||'mix';if(H.pl.length<2&&/rys|kal/.test(H.gra))H.gra='mix';H.gid=Date.now();H.qs=losuj();H.i=0;H.ph='runda';H.ans={};H.got={};DZ.start();pokaz();return plan()}
+  if(H.ph=='lobby'||H.ph=='koniec'){if(!H.pl.length)return;H.pl.forEach(p=>p.s=0);H.gra=H.gra||'mix';if(H.pl.length<2&&/rys|kal/.test(H.gra))H.gra='mix';H.gid=Date.now();if(H.gra=='rod'){if(H.pl.length<2)H.gra='mix';else{H.ph='pisz';H.rod=[];H.qs=[];H.i=-1;H.ans={};H.got={};return pokaz()}}H.qs=losuj();H.i=0;H.ph='runda';H.ans={};H.got={};DZ.start();pokaz();return plan()}
+  if(H.ph=='pisz'){if(!H.rod.length)return;H.qs=mix(H.rod).map((x,n)=>{const o=mix(x.a.map((t,j)=>[t,j])),au=H.pl.find(p=>p.id==x.au);return{id:'N',k:'abcd',q:x.q,a:o.map(y=>y[0]),ok:[o.findIndex(y=>y[1]==0)],au:x.au,f:'Pytanie ułożył(a): '+(au?au.n:'?')+'. 500 punktów za autorstwo.',r:0,n,T:'Nasza rodzina',O:'Kto najlepiej zna rodzinne historie?',ile:H.rod.length,ilr:1}});
+    H.i=0;H.ph='runda';DZ.start();pokaz();return plan()}
   if(H.ph=='runda'||H.ph=='kto')return wejdz();
   const nx=H.qs[H.i+1];
   if(H.ph=='odp'&&(!nx||nx.r!=H.qs[H.i].r)){if(!nx){H.ph='koniec';DZ.koniec()}else H.ph='tab';pokaz();return plan()}
@@ -2662,10 +2669,11 @@ function odslon(){if(H.ph!='q')return;const q=H.qs[H.i],pkt1=a=>500+Math.round((
   else if(q.k=='txt')H.pl.forEach(p=>{if(H.ans[p.id])H.got[p.id]=pkt1(H.ans[p.id])})
   else if(q.k=='kal'){const a=H.ans[q.d],w=a&&q.ids[a.v];if(w){H.got[w]=pkt1(a);H.got[q.d]=pkt1(a)}}
   else{let tr=0;for(const p of H.pl){const a=H.ans[p.id];if(a&&q.ok.includes(a.v)){tr++;H.got[p.id]=q.k=='kto'?500:pkt1(a)}}
+    if(q.au&&H.pl.some(p=>p.id==q.au))H.got[q.au]=500;
     if(q.k=='rys')H.got[q.d]=Math.round(100*tr/Math.max(1,H.pl.length-1))*10}
   H.pl.forEach(p=>p.s+=H.got[p.id]||0);H.ph='odp';DZ.wynik();pokaz();plan()}
 function nadaj(){if(!C||!H)return;const q=H.qs[H.i],s={gid:H.gid,ph:H.ph,i:H.i,pl:H.pl,odp:Object.keys(H.ans),pauza:!!H.pauza};
-  if(q){s.T=q.T;s.O=q.O;s.nr=q.r+1;s.d=q.d;s.k=q.k;s.z=q.pok?q.z:0;if(q.k=='rys')s.sl=q.a[q.ok[0]];if(q.k=='kal')s.sl=q.sl;
+  if(q){s.au=q.au;s.T=q.T;s.O=q.O;s.nr=q.r+1;s.d=q.d;s.k=q.k;s.z=q.pok?q.z:0;if(q.k=='rys')s.sl=q.a[q.ok[0]];if(q.k=='kal')s.sl=q.sl;
     if(H.ph=='q'||H.ph=='odp'){s.q=q.q;s.a=q.a;s.m=q.m;if(H.ph=='odp'&&q.w!=null)s.w=q.w;s.dur=H.dur}if(H.ph=='odp'){s.ok=q.ok;s.got=H.got}}
   C.publish(T(H.code,'s'),JSON.stringify(s),{qos:1,retain:true});st.set('tv',Object.assign({},H,{czas:Date.now()}))}
 function maluj(){const c=$('#pl');if(!c)return;const g=c.getContext('2d');g.fillStyle='#fff6e6';g.fillRect(0,0,1000,1000);g.lineWidth=14;g.lineCap=g.lineJoin='round';g.strokeStyle='#3a0d12';
@@ -2676,6 +2684,7 @@ function pokaz(){
   if(H.ph=='lobby'){const url=location.href.split('#')[0]+'#'+H.code,qr=qrcode(0,'M');qr.addData(url);qr.make();
     h=`<main class="lob"><section class="qr"><div>${qr.createSvgTag({cellSize:4,margin:2,scalable:true})}</div><p>Zeskanuj aparatem w telefonie</p><p class="kod">Kod: <b>${H.code}</b></p></section>
     <section><h1>Świąteczne gry</h1><p class="pod">${H.pl.length?esc(H.pl[0].n)+' wybiera grę na swoim telefonie, gdy będą wszyscy.':'Każdy gracz potrzebuje telefonu. Pierwsza osoba zostaje prowadzącym.'}</p><ul class="gr">${H.pl.map(p=>`<li>${bomb(p)}<span>${esc(p.n)}</span></li>`).join('')||'<li class="pus">Czekam na graczy…</li>'}</ul></section></main>`}
+  if(H.ph=='pisz')h=`<main class="pisz"><h1>Ułóżcie pytania o naszej rodzinie</h1><p class="pod">Na przykład: jak miała na imię prababcia, skąd pochodził dziadek, kto z kim brał ślub.</p><ul class="gr">${H.pl.map(p=>`<li>${bomb(p)}<span>${esc(p.n)}: ${H.rod.filter(x=>x.au==p.id).length}</span></li>`).join('')}</ul><p class="pod">Gotowych pytań: ${H.rod.length}. ${esc(H.pl[0].n)} zaczyna grę na telefonie.</p></main>`;
   if(H.ph=='runda')h=`<main class="sr"><p class="pod">${q.ilr>1?`Runda ${q.r+1} z ${q.ilr}`:'Zaczynamy'}</p><h1 class="ogr">${q.T}</h1><p class="pod">${q.O}</p></main>`;
   if(H.ph=='kto'&&q.pok)h=`<main class="pyt"><h1>${q.z}</h1><canvas id="gr" class="szer" width="1600" height="720"></canvas></main>`;
   else if(H.ph=='kto')h=`<main class="sr"><p class="pod">${q.k=='rys'?'Teraz rysuje':'Teraz pokazuje'}</p><h1 class="ogr">${esc(kto.n)}</h1><p class="pod">Hasło jest na telefonie. Nie podglądać!</p></main>`;
@@ -2688,7 +2697,7 @@ function pokaz(){
     else if(q.k=='txt'){sr=`<div class="lit">${[...(od?q.w:q.m)].map(x=>`<b>${x}</b>`).join('')}</div>`;if(od){const o=H.pl.filter(p=>H.ans[p.id]).sort((a,b)=>H.ans[a.id].t-H.ans[b.id].t);st1=o.length?'Ułożone przez: '+o.map(p=>esc(p.n)).join(', '):'Nikt nie zdążył.'}}
     else if(q.gr&&q.gr!='Z'){sr=`<div class="rys"><canvas id="gr" width="700" height="700"></canvas><ol class="odp">${q.a.map(li).join('')}</ol></div>`;ty=esc(q.q);if(od)st1=esc(q.f)}
     else{sr=(q.emo?`<div class="emo">${q.emo}</div>`:'')+(q.mel!=null&&!od?`<div class="fale">${Array.from({length:28},(_,i)=>`<i style="animation-delay:-${(i*37%100)/60}s"></i>`).join('')}</div>`:'')+`<ol class="odp n${q.a.length} ${q.k}">${q.a.map(li).join('')}</ol>`;ty=esc(q.q);if(od)st1=q.k=='kto'?(q.ok.length?'Tak uważa większość. 500 punktów za zgodny głos.':'Nikt nie zagłosował.'):esc(q.f)}
-    const graja=H.pl.filter(p=>p.id!=q.d);
+    const graja=H.pl.filter(p=>p.id!=q.d&&p.id!=q.au);
     h=`<main class="pyt ${od?'od':''}"><header><span>${q.T}${q.ile>1?`, ${q.n+1} z ${q.ile}`:''}</span>${od?'':`<b id="sek"></b>`}</header>
     ${od?'':`<div class="czas"><i style="animation-duration:${H.dur}s;animation-delay:-${e}s"></i></div>`}<h1>${ty}</h1><div class="srodek">${sr}</div>
     <footer>${st1?`<p>${st1}</p>`:`<p>Odpowiedzieli</p>${graja.map(p=>`<span class="${p.id in H.ans?'':'cz'}">${bomb(p)}</span>`).join('')}`}</footer></main>`}
@@ -2725,9 +2734,10 @@ let klik=0,klT=null;
 function ekran(){
   const ja=S.pl.find(p=>p.id==moj),szef=S.pl[0].id==moj,kl=S.gid+'/'+S.i;if(!ja)return;const im=x=>esc((S.pl.find(p=>p.id==x)||{}).n||''),jaD=S.d==moj;
   const kon=S.ph=='odp'||S.ph=='tab',dal=szef?`<div class="szef"><button class="duzy" id="dal">Dalej</button>${S.pauza?'':'<button class="duzy cichy" id="pau">Zatrzymaj</button>'}<button class="lnk" id="kon">Zakończ i zmień grę</button></div>`:'';
-  const menu=szef?`<div class="menu">${GRY.map((g,i)=>`<button class="duzy ${i?'cichy':''}" data-g="${g[0]}" ${S.pl.length<2&&/rys|kal/.test(g[0])?'disabled':''}>${g[1]}</button>`).join('')}</div>`:'';
+  const menu=szef?`<div class="menu">${GRY.map((g,i)=>`<button class="duzy ${i?'cichy':''}" data-g="${g[0]}" ${S.pl.length<2&&/rys|kal|rod/.test(g[0])?'disabled':''}>${g[1]}</button>`).join('')}</div>`:'';
   let h='';const wyb=wys&&wys.kl==kl?wys.v:null,da=wyb!=null||S.odp.includes(moj);
   if(S.ph=='lobby')h=`<div class="sr"><h1>${szef?'W co gramy?':'Jesteś w grze'}</h1><p>${szef?'Gdy wszyscy będą na telewizorze, wybierz grę.':'Czekamy na start. Patrz na telewizor.'}</p>${menu}</div>`;
+  if(S.ph=='pisz')h=`<form id="np"><h2>Twoje pytanie o rodzinie</h2><label for="n0">Pytanie</label><input id="n0" maxlength="90" autocomplete="off"><label for="n1">Dobra odpowiedź</label><input id="n1" maxlength="40" autocomplete="off"><label for="n2">Złe odpowiedzi (co najmniej jedna)</label><input id="n2" maxlength="40" autocomplete="off"><input id="n3" maxlength="40" autocomplete="off" aria-label="Druga zła odpowiedź"><input id="n4" maxlength="40" autocomplete="off" aria-label="Trzecia zła odpowiedź"><p id="ni" role="status"></p><button class="duzy">Dodaj pytanie</button>${szef?'<button type="button" class="duzy cichy" id="dal">Zaczynamy grę</button>':''}</form>`;
   if(S.ph=='runda')h=`<div class="sr"><h1>${S.T}</h1><p>${S.O}</p></div>`;
   if(S.ph=='kto'&&S.z)h=`<div class="sr"><h1>Patrz na TV!</h1><p>${S.z}. Masz tylko chwilę.</p></div>`;
   else if(S.ph=='kto')h=jaD?`<div class="sr"><p>${S.k=='rys'?'Rysujesz! Twoje hasło:':'Pokazujesz bez słów! Twoje hasło:'}</p><h1>${esc(S.sl)}</h1><p>Nikomu nie pokazuj telefonu. Zaraz start.</p></div>`:`<div class="sr"><h1>${im(S.d)}</h1><p>${S.k=='rys'?'zaraz rysuje. Szykuj się do zgadywania.':'zaraz pokazuje. Zgadujcie na głos.'}</p></div>`;
@@ -2736,18 +2746,23 @@ function ekran(){
     else if(S.k=='kal')h=jaD?(da?'<div class="sr"><h1>Gotowe</h1></div>':`<h2>Pokaż: ${esc(S.sl)}<br><small>Kto zgadł?</small></h2><div class="pad kto">${S.a.map((a,i)=>`<button class="k${i%4}" data-v="${i}"><span>${esc(a)}</span></button>`).join('')}</div>`):`<div class="sr"><h1>Zgaduj na głos!</h1><p>${im(S.d)} pokazuje hasło.</p></div>`;
     else if(/licz|txt/.test(S.k)&&!da)h=`<h2>${esc(S.q)}</h2><form id="wp">${S.k=='txt'?`<p class="lt">${esc(S.m)}</p>`:''}<input id="odw" ${S.k=='licz'?'type="number" inputmode="decimal" step="any"':'type="text" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="14"'} autocomplete="off" aria-label="Twoja odpowiedź"><button class="duzy">Wyślij</button><p id="wi" role="alert"></p></form>`;
     else if(S.k=='san')h='<h2>Klikaj jak najszybciej!</h2><button id="gaz"><b>0</b><span>Wio!</span></button>';
+    else if(S.au==moj)h='<div class="sr"><h1>To Twoje pytanie</h1><p>Teraz zgaduje reszta. Nie podpowiadaj!</p></div>';
     else h=da?`<div class="sr"><h1>Wysłane</h1><p>${wyb!=null?'Twoja odpowiedź: '+esc(S.a[wyb])+'. ':''}Czekamy na resztę.</p></div>`:
     `<h2>${esc(S.q)}</h2><div class="pad n${S.a.length} ${S.k=='rys'?'abcd':S.k}">${S.a.map((a,i)=>`<button class="k${i%4}" data-v="${i}">${/abcd|rys/.test(S.k)?`<b>${L[i]}</b>`:''}<span>${esc(a)}</span></button>`).join('')}</div>`}
   if(S.ph=='odp'){const g=S.got[moj]||0,o=S.odp.includes(moj),t=S.k=='san'?'':S.w!=null?'Dobra odpowiedź: '+esc(S.w):S.k=='kal'?'Hasło: '+esc(S.sl):(S.k=='kto'?'Większość wskazała: ':'Dobra odpowiedź: ')+esc(S.ok.map(i=>S.a[i]).join(', ')||'nikogo');
-    h=`<div class="sr ${g?'dob':''}"><h1>${g?'+'+g:S.k=='kal'||S.k=='san'||jaD?'0':o?'Nie tym razem':'Bez odpowiedzi'}</h1><p>${t}</p>${S.pauza&&!szef?'<p>Krótka przerwa.</p>':''}${dal}</div>`}
+    h=`<div class="sr ${g?'dob':''}"><h1>${g?'+'+g:S.k=='kal'||S.k=='san'||jaD||S.au==moj?'0':o?'Nie tym razem':'Bez odpowiedzi'}</h1><p>${t}</p>${S.pauza&&!szef?'<p>Krótka przerwa.</p>':''}${dal}</div>`}
   if(S.ph=='tab'||S.ph=='koniec'){const m=miejsce(S.pl,ja);h=`<div class="sr"><p>${S.ph=='koniec'?'Koniec gry':'Po rundzie '+S.nr}</p><h1>${m}. miejsce</h1><p>${pkt(ja.s)}</p>${S.ph=='koniec'?menu:dal}</div>`}
   const cale=`<header>${bomb(ja)}<b>${esc(ja.n)}</b><span>${pkt(ja.s)}</span></header><main>${h}</main>`;
   if(cale+kl==ost)return;ost=cale+kl;app.innerHTML=cale;clearInterval(klT);
   if(S.ph=='odp'&&navigator.vibrate&&S.got[moj])navigator.vibrate(120);
   app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{wys={kl,v:+b.dataset.v};slij({t:'a',v:wys.v});ekran()});
   app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{app.querySelectorAll('[data-g]').forEach(x=>x.disabled=true);slij({t:'d',ph:S.ph,g:b.dataset.g})});
-  if($('#dal'))$('#dal').onclick=e=>{e.target.disabled=true;slij({t:'d',ph:S.ph})};
+  if($('#dal'))$('#dal').onclick=e=>{const b=e.target;b.disabled=true;setTimeout(()=>b.disabled=false,2500);slij({t:'d',ph:S.ph})};
   if($('#pau'))$('#pau').onclick=()=>slij({t:'p'});if($('#kon'))$('#kon').onclick=()=>slij({t:'x'});
+  if($('#np'))$('#np').onsubmit=e=>{e.preventDefault();const v=[0,1,2,3,4].map(i=>$('#n'+i).value.trim()),z=v.slice(2).filter(Boolean),i=$('#ni');
+    if(!v[0]||!v[1]||!z.length){i.textContent='Wpisz pytanie, dobrą odpowiedź i choć jedną złą.';return}
+    if(new Set([v[1],...z].map(x=>x.toLowerCase())).size<z.length+1){i.textContent='Odpowiedzi muszą się różnić.';return}
+    slij({t:'n',q:v[0],a:[v[1],...z]});[0,1,2,3,4].forEach(i=>$('#n'+i).value='');i.textContent='Dodane. Możesz ułożyć następne.';$('#n0').focus()};
   if($('#wp')){$('#odw').focus();$('#wp').onsubmit=e=>{e.preventDefault();const v=$('#odw').value.trim();if(!v)return;const li=S.k=='licz';slij({t:'w',v:li?+v:v});$('#wi').textContent='Sprawdzam…';setTimeout(()=>{const w=$('#wi');if(w){w.textContent=li?'Nie doszło, wyślij jeszcze raz.':'To nie to, próbuj dalej.';if(!li)$('#odw').value=''}},1500)}}
   const gz=$('#gaz');if(gz){klik=0;let w=0;gz.onpointerdown=e=>{e.preventDefault();if(klik>=META)return;klik++;gz.firstChild.textContent=klik;gz.style.transform=klik%2?'scale(.97)':'';if(klik==META){gz.lastChild.textContent='Meta!';slij({t:'k',c:klik});w=klik}};
     klT=setInterval(()=>{if(klik!=w){w=klik;slij({t:'k',c:klik})}},220)}
