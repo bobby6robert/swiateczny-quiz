@@ -2409,7 +2409,49 @@ var qrcode = function() {
 ["Kto z nas najdłużej wytrzyma bez telefonu?"],["Kto z nas byłby najlepszym Świętym Mikołajem?"],
 ["Kto z nas najładniej ubierze choinkę?"],["Kto z nas wygrałby bitwę na śnieżki?"]]}
 ];
-</script><script>{
+
+const TRUDNE=[
+[["W jakim regionie na wigilijny stół trafia moczka?",["Na Śląsku","Na Podhalu","Na Kaszubach","Na Podlasiu"],"To gęsty deser z piernika, bakalii i suszonych owoców."],
+["Z czego gotuje się siemieniotkę?",["Z nasion konopi","Z siemienia lnianego","Z pestek dyni","Z kaszy jaglanej"],"Stara śląska zupa wigilijna."],
+["Kto tradycyjnie przynosi prezenty w Wielkopolsce?",["Gwiazdor","Aniołek","Dzieciątko","Dziadek Mróz"],"Dawniej potrafił też przyjść z rózgą."],
+["Co oznacza łacińskie słowo „vigilia”, od którego pochodzi Wigilia?",["Czuwanie","Światło","Kolacja","Narodziny"],"Chodziło o czuwanie w noc przed świętem."],
+["Co oznacza łacińskie słowo „adventus”?",["Przyjście","Oczekiwanie","Post","Radość"],"Stąd nazwa Adwent."],
+["Czym była podłaźniczka?",["Gałęzią wieszaną pod sufitem","Ławą dla kolędników","Świątecznym fartuchem","Miską na opłatek"],"Zdobiła polskie domy, zanim przyjęła się choinka."],
+["Co jest głównym składnikiem śląskich makówek poza makiem?",["Bułka lub chałka z mlekiem","Ryż z cynamonem","Ziemniaki","Kasza gryczana"],"Podaje się je na zimno, z bakaliami."],
+["W którym roku szopki krakowskie trafiły na listę UNESCO?",["2018","1978","1999","2024"],"Był to pierwszy polski wpis na liście dziedzictwa niematerialnego."],
+["Czyje imieniny wypadają w Wigilię?",["Adama i Ewy","Marii i Józefa","Szczepana","Kacpra i Melchiora"],"Dlatego na choince wieszano jabłka, jak w raju."]],
+[["W XVII wieku angielski parlament zakazał świętowania Bożego Narodzenia.",0,"Zrobili to purytanie w 1647 roku."],
+["W tekście piosenki „Jingle Bells” ani razu nie pada słowo „Christmas”.",0,"To piosenka o przejażdżce saniami."],
+["Biblia podaje, że mędrców ze Wschodu było trzech.",1,"Liczba wzięła się od trzech darów."],
+["Oczy reniferów zimą zmieniają kolor.",0,"Latem odbijają światło na złoto, zimą na niebiesko."],
+["Renifer Rudolf zadebiutował w filmie Disneya.",1,"Powstał w 1939 roku na potrzeby książeczki domu towarowego."],
+["Isaac Newton urodził się w Boże Narodzenie.",0,"25 grudnia 1642 roku według ówczesnego angielskiego kalendarza."],
+["Balet „Dziadek do orzechów” od premiery był wielkim hitem.",1,"Krytycy przyjęli go chłodno, a sławę zdobył dużo później."],
+["Święty Mikołaj jest też patronem marynarzy.",0,"Również kupców i panien na wydaniu."],
+["Pierwszy konkurs szopek krakowskich odbył się po II wojnie światowej.",1,"Zorganizowano go w 1937 roku."]],
+[["Pod jakim miastem mieszka rodzina Kevina?",["Pod Chicago","Pod Bostonem","Pod Nowym Jorkiem","Pod Filadelfią"],"Dom stoi naprawdę, w miejscowości Winnetka."],
+["Kto wyreżyserował film „Kevin sam w domu”?",["Chris Columbus","Steven Spielberg","Tim Burton","Robert Zemeckis"],"Później nakręcił dwa pierwsze filmy o Harrym Potterze."],
+["Kto zagrał Grincha w filmie z 2000 roku?",["Jim Carrey","Robin Williams","Mike Myers","Eddie Murphy"],"Charakteryzacja zajmowała kilka godzin dziennie."],
+["Kto wyreżyserował pierwszą część „Listów do M.”?",["Mitja Okorn","Patryk Vega","Juliusz Machulski","Piotr Wereśniak"],"To reżyser ze Słowenii."],
+["Kto napisał piosenkę „White Christmas”?",["Irving Berlin","Frank Sinatra","Cole Porter","Bing Crosby"],"Rozsławił ją głos Binga Crosby’ego."],
+["Jak nazywał się zmarły wspólnik Scrooge’a?",["Jacob Marley","Bob Cratchit","Tiny Tim","Oliver Twist"],"Jego duch dźwigał ciężkie łańcuchy."],
+["Kto skomponował melodię „Cichej nocy”?",["Franz Xaver Gruber","Joseph Mohr","Franz Schubert","Joseph Haydn"],"Słowa napisał ksiądz Joseph Mohr."],
+["W rytmie jakiego tańca śpiewamy „Bóg się rodzi”?",["Poloneza","Mazura","Walca","Kujawiaka"],"Dlatego brzmi tak uroczyście."],
+["Jak nazywa się wieżowiec w filmie „Szklana pułapka”?",["Nakatomi Plaza","Wayne Tower","Trump Tower","Stark Tower"],"Akcja toczy się podczas firmowej Wigilii."]],
+[["Ilu Mikołajów, zwanych Jólasveinar, mają dzieci na Islandii?",["Trzynastu","Trzech","Siedmiu","Dwudziestu czterech"],"Przychodzą po jednym, noc po nocy."],
+["Kim jest Krampus?",["Rogatym towarzyszem Mikołaja","Szwajcarskim piernikiem","Niemieckim elfem piekarzem","Duńskim bałwanem"],"W Alpach straszy niegrzeczne dzieci."],
+["Czym mieszkańcy Caracas jeżdżą rano na świąteczne msze?",["Na rolkach","Na koniach","Na osłach","Na hulajnogach"],"Niektóre ulice zamykano wtedy dla samochodów."],
+["Jaką ozdobę wiesza się na choince na Ukrainie na szczęście?",["Pająka z pajęczyną","Podkowę","Biedronkę","Czosnek"],"Według legendy pajęczyna zmieniła się w srebro."],
+["Co robią dzieci w Katalonii z kłodą „caga tió”?",["Biją ją kijem, żeby dała prezenty","Palą ją o północy","Puszczają ją rzeką","Zakopują ją w ogrodzie"],"Wcześniej karmią ją i przykrywają kocem."],
+["W którym miesiącu na Filipinach zaczyna się sezon świąteczny?",["We wrześniu","W listopadzie","W październiku","W grudniu"],"Trwa przez wszystkie miesiące z końcówką „-ber”."],
+["Z czego rzeźbi się figurki 23 grudnia w meksykańskiej Oaxaca?",["Z rzodkwi","Z dyni","Z lodu","Z czekolady"],"To słynna Noc Rzodkiewek."],
+["Co według starego zwyczaju Norwegowie chowają w Wigilię?",["Miotły","Buty","Lustra","Noże"],"Żeby nie ukradły ich czarownice."],
+["Kiedy Boże Narodzenie obchodzą Etiopczycy?",["7 stycznia","25 grudnia","6 grudnia","1 lutego"],"Święto nazywa się tam Genna."]],
+[["Kto z nas najlepiej udaje, że prezent mu się podoba?"],["Kto z nas zje ostatni kawałek ciasta i się nie przyzna?"],
+["Kto z nas najszybciej wygada niespodziankę?"],["Kto z nas zgubiłby się w lesie, szukając choinki?"],
+["Kto z nas zapomniałby kupić komuś prezent?"],["Kto z nas spaliłby pierniki?"],
+["Kto z nas przegadałby całą Pasterkę?"],["Kto z nas oszukiwałby w tej grze, gdyby mógł?"],["Kto z nas najdłużej się szykuje do wyjścia?"]]
+];</script><script>{
 const $=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const BR=window.__B||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
@@ -2469,8 +2511,8 @@ function tv(wznow){
 function wroc(){if(H.ph=='q')pytaj();else{pokaz();plan()}}
 function losuj(){
   const u=st.get('byly')||[],qs=[];
-  RUNDY.forEach((r,ri)=>{const id=r.p.map((x,i)=>i),sw=mix(id.filter(i=>!u.includes(ri+'-'+i))),st2=mix(id.filter(i=>u.includes(ri+'-'+i)));
-    sw.concat(st2).slice(0,5).forEach((i,n)=>{const p=r.p[i],q={r:ri,n,id:ri+'-'+i,k:r.k,q:p[0]};
+  RUNDY.forEach((r,ri)=>{const zb=H.tr?TRUDNE[ri]:r.p,kl=i=>(H.tr?'T':'')+ri+'-'+i;
+    mix(zb.map((x,i)=>i)).sort((a,b)=>u.lastIndexOf(kl(a))-u.lastIndexOf(kl(b))).slice(0,5).forEach((i,n)=>{const p=zb[i],q={r:ri,n,id:kl(i),k:r.k,q:p[0]};
       if(r.k=='abcd'){const o=mix(p[1].map((t,j)=>[t,j]));q.a=o.map(x=>x[0]);q.ok=[o.findIndex(x=>x[1]==0)];q.f=p[2]}
       if(r.k=='pf'){q.a=['Prawda','Fałsz'];q.ok=[p[1]];q.f=p[2]}
       qs.push(q)})});
@@ -2485,7 +2527,7 @@ function odbierz(t,b){
   if(m.t=='a'&&H.ph=='q'&&m.i==H.i&&!(id in H.ans)&&Number.isInteger(m.v)&&m.v>=0&&m.v<H.qs[H.i].a.length){
     H.ans[id]={v:m.v,t:Math.min(1,(Date.now()-H.t0)/(H.dur*1000))};DZ.tik();
     pokaz();if(H.pl.every(x=>x.id in H.ans)){clearTimeout(tmr);tmr=setTimeout(odslon,700/F)}return}
-  if(H.pl[0].id==id){if(m.t=='d'&&m.ph==H.ph&&m.i==H.i)dalej();if(m.t=='p'&&(H.ph=='odp'||H.ph=='tab')){H.pauza=true;clearTimeout(tmr);pokaz()}}
+  if(H.pl[0].id==id){if(m.t=='d'&&m.ph==H.ph&&m.i==H.i){if(H.ph=='lobby'||H.ph=='koniec')H.tr=!!m.tr;dalej()}if(m.t=='p'&&(H.ph=='odp'||H.ph=='tab')){H.pauza=true;clearTimeout(tmr);pokaz()}}
 }
 function plan(){clearTimeout(tmr);const s={runda:5,odp:9,tab:8}[H.ph];if(s&&!H.pauza)tmr=setTimeout(dalej,s*1000/F)}
 function dalej(){
@@ -2499,7 +2541,7 @@ function dalej(){
 }
 function pytaj(){const q=H.qs[H.i];H.ph='q';H.ans={};H.got={};H.t0=Date.now();H.dur=(q.k=='pf'?15:20)/F;
   if(q.k=='kto'){q.ids=H.pl.map(p=>p.id);q.a=H.pl.map(p=>p.n)}
-  const b=(st.get('byly')||[]).filter(x=>x!=q.id);b.push(q.id);st.set('byly',b.slice(-28));
+  const b=(st.get('byly')||[]).filter(x=>x!=q.id);b.push(q.id);st.set('byly',b.slice(-200));
   DZ.pyt();pokaz();clearTimeout(tmr);tmr=setTimeout(odslon,H.dur*1000+400)}
 function odslon(){if(H.ph!='q')return;const q=H.qs[H.i];
   if(q.k=='kto'){const g=q.a.map((_,i)=>Object.values(H.ans).filter(a=>a.v==i).length),m=Math.max(...g);q.ok=m?g.map((x,i)=>x==m?i:-1).filter(i=>i>=0):[]}
@@ -2551,18 +2593,20 @@ const slij=o=>P.publish(T(P.kod,'g/'+moj),JSON.stringify(Object.assign({gid:S.gi
 function ekran(){
   const ja=S.pl.find(p=>p.id==moj),szef=S.pl[0].id==moj,kl=S.gid+'/'+S.i;if(!ja)return;
   const dal=(t,p)=>szef?`<div class="szef"><button class="duzy" id="dal">${t}</button>${p?'<button class="duzy cichy" id="pau">Zatrzymaj</button>':''}</div>`:'';
+  const poz=szef?'<div class="szef"><button class="duzy" id="tru">Start: trudne pytania</button><button class="duzy cichy" id="dal">Start: łatwe pytania</button></div>':'';
   let h='';const wyb=wys&&wys.kl==kl?wys.v:null,da=wyb!=null||S.odp.includes(moj);
-  if(S.ph=='lobby')h=`<div class="sr"><h1>Jesteś w grze</h1><p>${szef?'Prowadzisz grę. Gdy wszyscy będą na telewizorze, naciśnij Start.':'Czekamy na start. Patrz na telewizor.'}</p>${dal('Start')}</div>`;
+  if(S.ph=='lobby')h=`<div class="sr"><h1>Jesteś w grze</h1><p>${szef?'Prowadzisz grę. Gdy wszyscy będą na telewizorze, wybierz poziom.':'Czekamy na start. Patrz na telewizor.'}</p>${poz}</div>`;
   if(S.ph=='runda')h=`<div class="sr"><p>Runda ${S.r+1}</p><h1>${RUNDY[S.r].t}</h1><p>${RUNDY[S.r].o}</p></div>`;
   if(S.ph=='q')h=da?`<div class="sr"><h1>Wysłane</h1><p>${wyb!=null?'Twoja odpowiedź: '+esc(S.a[wyb])+'. ':''}Czekamy na resztę.</p></div>`:
     `<h2>${esc(S.q)}</h2><div class="pad n${S.a.length} ${S.k}">${S.a.map((a,i)=>`<button class="k${i%4}" data-v="${i}">${S.k=='abcd'?`<b>${L[i]}</b>`:''}<span>${esc(a)}</span></button>`).join('')}</div>`;
   if(S.ph=='odp'){const g=S.got[moj]||0,o=S.odp.includes(moj);h=`<div class="sr ${g?'dob':'niet'}"><h1>${g?'+'+g:o?'Nie tym razem':'Bez odpowiedzi'}</h1><p>${S.k=='kto'?'Większość wskazała: ':'Dobra odpowiedź: '}${esc(S.ok.map(i=>S.a[i]).join(', ')||'nikogo')}</p>${S.pauza&&!szef?'<p>Krótka przerwa.</p>':''}${dal('Dalej',!S.pauza)}</div>`}
-  if(S.ph=='tab'||S.ph=='koniec'){const m=miejsce(S.pl,ja);h=`<div class="sr"><p>${S.ph=='koniec'?'Koniec gry':'Po rundzie '+(S.r+1)}</p><h1>${m}. miejsce</h1><p>${pkt(ja.s)}</p>${dal(S.ph=='koniec'?'Zagraj jeszcze raz':'Dalej',S.ph=='tab'&&!S.pauza)}</div>`}
+  if(S.ph=='tab'||S.ph=='koniec'){const m=miejsce(S.pl,ja);h=`<div class="sr"><p>${S.ph=='koniec'?'Koniec gry':'Po rundzie '+(S.r+1)}</p><h1>${m}. miejsce</h1><p>${pkt(ja.s)}</p>${S.ph=='koniec'?poz:dal('Dalej',!S.pauza)}</div>`}
   const cale=`<header>${bomb(ja)}<b>${esc(ja.n)}</b><span>${pkt(ja.s)}</span></header><main>${h}</main>`;
   if(cale==ost)return;ost=cale;app.innerHTML=cale;
   if(S.ph=='odp'&&navigator.vibrate&&S.got[moj])navigator.vibrate(120);
   app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{wys={kl,v:+b.dataset.v};slij({t:'a',v:wys.v});ekran()});
   if($('#dal'))$('#dal').onclick=e=>{e.target.disabled=true;slij({t:'d',ph:S.ph})};
+  if($('#tru'))$('#tru').onclick=e=>{e.target.disabled=true;slij({t:'d',ph:S.ph,tr:1})};
   if($('#pau'))$('#pau').onclick=()=>slij({t:'p'});
 }
 
