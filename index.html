@@ -56,6 +56,7 @@ button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}
 .tor{display:grid;grid-auto-rows:1fr}.tor li{display:grid;grid-template-columns:15vw minmax(0,1fr);align-items:center;border-bottom:.4vh dashed #d98a8a;max-height:11vh}.tor span{font-weight:700;font-size:3vh;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tor div{position:relative;height:100%;margin-right:8vw;border-right:.8vh solid var(--zl)}.tor i{position:absolute;bottom:0;transition:left .25s linear;height:100%;max-height:9vh;width:7vw}.tor svg{height:100%;width:100%;display:block}
 #glos{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--zl);color:var(--ink);text-align:center;font-weight:800;font-size:4vh;padding:1.5vh}
 /* proba */
+.prob .duzy{font-size:3.4vh;margin-bottom:1vh}
 .fale.duze{height:34vh!important;align-self:center}.srodek:has(.duze){grid-template-rows:1fr!important}.rk{font-size:17px}.klip .kto{grid-template-columns:1fr}.gra .klip .odp.kto li{font-size:3vh}
 .prob{margin-top:2vh;font-size:3vh}.prob b{color:var(--zl)}.prob #ytm{height:22vh;width:39vh;background:#000;border-radius:2vh;margin-bottom:1vh}
 /* telefon */
@@ -2738,7 +2739,7 @@ function pokaz(){
   nadaj();clearInterval(sek);const q=H.qs[H.i],kto=q&&q.d&&H.pl.find(p=>p.id==q.d);let h='';const G=x=>H.pl.find(p=>p.id==x);
   if(H.ph=='lobby'){const url=location.href.split('#')[0]+'#'+H.code,qr=qrcode(0,'M');qr.addData(url);qr.make();
     h=`<main class="lob"><section class="qr"><div>${qr.createSvgTag({cellSize:4,margin:2,scalable:true})}</div><p>Zeskanuj aparatem w telefonie</p><p class="kod">Kod: <b>${H.code}</b></p></section>
-    <section><h1>Świąteczne gry</h1><p class="pod">${H.pl.length?esc(H.pl[0].n)+' wybiera grę na swoim telefonie, gdy będą wszyscy.':'Każdy gracz potrzebuje telefonu. Pierwsza osoba zostaje prowadzącym.'}</p><ul class="gr">${H.pl.map(p=>`<li>${bomb(p)}<span>${esc(p.n)}</span></li>`).join('')||'<li class="pus">Czekam na graczy…</li>'}</ul>${H.prb?`<div class="prob">${H.zr=='Y'?'<div id="ytm"></div>':''}<p><b>Próba dźwięku.</b> <span id="stan">${H.stan||''}</span></p></div>`:''}</section></main>`}
+    <section><h1>Świąteczne gry</h1><p class="pod">${H.pl.length?esc(H.pl[0].n)+' wybiera grę na swoim telefonie, gdy będą wszyscy.':'Każdy gracz potrzebuje telefonu. Pierwsza osoba zostaje prowadzącym.'}</p><ul class="gr">${H.pl.map(p=>`<li>${bomb(p)}<span>${esc(p.n)}</span></li>`).join('')||'<li class="pus">Czekam na graczy…</li>'}</ul>${H.prb?`<div class="prob">${H.zr=='Y'?'<div id="ytm"></div>':'<button class="duzy" id="wl">Włącz dźwięk na TV</button>'}<p><b>Próba dźwięku.</b> <span id="stan">${H.stan||''}</span></p></div>`:''}</section></main>`}
   if(H.ph=='pisz')h=`<main class="pisz"><h1>Odpowiedzcie anonimowo</h1><p class="pod">Każdy ma na telefonie swoje pytanie. Wpiszcie prawdziwą odpowiedź i kilka zmyślonych. Nikt nie zobaczy, czyje są.</p><ul class="gr">${H.pl.map(p=>`<li>${bomb(p)}<span>${esc(p.n)}: ${H.rod.filter(x=>x.au==p.id).length}</span></li>`).join('')}</ul><p class="pod">Gotowych pytań: ${H.rod.length}. ${esc(H.pl[0].n)} zaczyna grę na telefonie.</p></main>`;
   if(H.ph=='runda')h=`<main class="sr"><p class="pod">${q.ilr>1?`Runda ${q.r+1} z ${q.ilr}`:'Zaczynamy'}</p><h1 class="ogr">${q.T}</h1><p class="pod">${q.O}</p></main>`;
   if(H.ph=='kto'&&q.pok)h=`<main class="pyt"><h1>${q.z}</h1><canvas id="gr" class="szer" width="1600" height="720"></canvas></main>`;
@@ -2761,13 +2762,14 @@ function pokaz(){
   if(H.ph=='tab'||H.ph=='koniec'){const r=rank(H.pl),mx=Math.max(1,r[0].s),w=r.filter(p=>p.s==r[0].s).map(p=>p.n);
     h=`<main class="tab"><h1>${H.ph=='tab'?'Wyniki po rundzie '+(q.r+1):r[0].s?(w.length>1?'Remis: ':'Wygrywa ')+esc(w.join(' i ')):'Koniec gry'}</h1><ol>${r.map(p=>`<li><b>${miejsce(r,p)}</b>${bomb(p)}<span>${esc(p.n)}</span><div><i style="width:${p.s/mx*100}%;background:${KOL[p.c]}"></i></div><strong>${pkt(p.s)}</strong></li>`).join('')}</ol>${H.ph=='koniec'?`<p class="pod">${esc(H.pl[0].n)} może wybrać następną grę na telefonie.</p>`:''}</main>`}
   document.body.className=(/lobby|runda/.test(H.ph)||H.ph=='kto'&&!q.pok)?'tv':'tv gra';
-  app.innerHTML=h;maluj();film(H.ph=='lobby'?(H.prb&&H.zr=='Y'?{yt:'E8gmARGvPlI'}:0):q);
+  app.innerHTML=h;maluj();if($('#wl')){$('#wl').onclick=wlacz;$('#wl').focus()}film(H.ph=='lobby'?(H.prb&&H.zr=='Y'?{yt:'E8gmARGvPlI'}:0):q);
   if(H.ph=='q'){let last=99;const f=()=>{const s=Math.max(0,Math.ceil(H.dur-(Date.now()-H.t0)/1000)),e=$('#sek');if(e)e.textContent=s;if(s<=5&&s<last&&s>0&&last!=99&&q.mel==null&&!q.yt&&!q.mp)DZ.tik();last=s};f();sek=setInterval(f,200)}
 }
-addEventListener('keydown',()=>{if(H&&au&&au.gra&&au.paused)odblok()},true);
-addEventListener('pointerdown',()=>{if(H&&au&&au.gra&&au.paused)odblok()},true);
-addEventListener('keydown',e=>{if(H&&(e.key=='Enter'||e.key==' ')){e.preventDefault();dalej()}});
-addEventListener('click',()=>{if(H&&H.ph!='q'&&H.gotowe)dalej();if(H)H.gotowe=true});
+let blokT=0;const byl=()=>{if(H&&au&&au.gra&&au.paused){blokT=Date.now();odblok()}};
+addEventListener('keydown',byl,true);
+addEventListener('pointerdown',byl,true);
+addEventListener('keydown',e=>{if(H&&(e.key=='Enter'||e.key==' ')){if(H.ph=='lobby'||H.ph=='koniec'){if(document.activeElement&&document.activeElement.id=='wl')return;e.preventDefault();if(H.ph=='lobby')wlacz();return}e.preventDefault();if(Date.now()-blokT>1500)dalej()}});
+addEventListener('click',()=>{if(H&&!/^(q|lobby|koniec)$/.test(H.ph)&&H.gotowe&&Date.now()-blokT>1500)dalej();if(H)H.gotowe=true});
 
 /* ===== TELEFON ===== */
 let S=null,P=null,moj=null,wys=null,ost='';
@@ -2790,6 +2792,9 @@ function tel(kod){
 }
 const slij=o=>P.publish(T(P.kod,'g/'+moj),JSON.stringify(Object.assign({gid:S.gid,i:S.i},o)),{qos:1});
 let klik=0,klT=null,pa=null,zTel=false;
+function wlacz(){const nowe=H.zr!='A';H.zr='A';try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume();DZ0.start()}catch(e){}
+  if(!H.pio)return proba();if(au)au.pause();const n=new Audio(H.pio);n.loop=true;n.volume=1;n.muted=false;n.gra=1;au=n;let bl='';const p=n.play();if(p)p.then(()=>pasek(0)).catch(e=>{bl=e.name});
+  if(nowe)pokaz();const pisz=()=>{if(au!=n||H.ph!='lobby')return;H.stan=n.error?'Telewizor nie umie odtworzyć piosenki (błąd '+n.error.code+').':n.paused?'Dźwięk zablokowany ('+(bl||'pauza')+'). Naciśnij przycisk jeszcze raz.':n.currentTime>0?'Piosenka gra na TV, '+Math.round(n.currentTime)+' s. Test: '+(ac?ac.state:'brak')+'.':'Czekam na piosenkę…';const e=$('#stan');if(e)e.textContent=H.stan;setTimeout(pisz,1000)};setTimeout(pisz,1200)}
 function proba(){if(!H||!H.prb||H.ph!='lobby')return;const st0=t=>{H.stan=t;const e=$('#stan');if(e)e.textContent=t};cisza2();
   if(H.zr=='Y'){st0('Piosenka leci z YouTube. Jeśli film stoi, naciśnij OK na pilocie.');return pokaz()}
   st0('Pobieram piosenkę…');pokaz();const z=H.zr,gr=()=>{if(!H.prb||H.zr!=z||H.ph!='lobby')return;H.src=H.pio;pokaz();if(z=='T')return st0('Piosenka leci z telefonu prowadzącego.');zagraj(H.pio);
