@@ -44,6 +44,7 @@ button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}
 .gra .pyt h1{font-size:7.2vh}.gra .odp li{font-size:5vh}.gra .odp.kto li{font-size:4vh}.gra .pyt header,.gra .pyt footer{font-size:3.6vh}.gra .odp.pf li{font-size:8vh}.gra .pf li>b{display:none}.gra .odp.pf li{grid-template-columns:minmax(0,1fr) auto}
 .gra .odp em .bom{font-size:2.8vh}.gra .tab li{font-size:3.4vh;margin:.6vh 0}.gra .tab li .bom{font-size:2.4vh}
 /* gry */
+#yt{position:fixed;border:0;border-radius:2vh;background:#000;z-index:3}.gra .pyt:has(.klip) h1{font-size:5.6vh}.gra .klip{height:42vh}.klip #ytm{height:42vh;width:min(74.6vh,52vw);background:#000;border-radius:2vh}
 .pisz{align-self:center}
 .srodek{display:grid;gap:1.4vh;min-height:0}.srodek>.fale{height:7vh}.srodek:has(.fale){grid-template-rows:auto 1fr}
 .fale{display:flex;align-items:flex-end;gap:.6vw}.fale i{flex:1;height:100%;background:var(--zl);border-radius:.6vh;transform-origin:50% 100%;animation:fl .8s ease-in-out infinite alternate}@keyframes fl{from{transform:scaleY(.12)}}
@@ -2514,6 +2515,8 @@ GRY.splice(2,0,["gra","Obrazki"]);
 GRY.splice(1,0,["rod","Nasza rodzina"]);
 const RODZ=["Co ktoś z nas je w ukryciu, żeby się nie dzielić?", "Jaką największą głupotę ktoś z nas kupił przez internet?", "Co ktoś z nas zepsuł w domu i zwalił na kogoś innego?", "Jaką wymówkę ktoś z nas wymyśla, żeby nie sprzątać?", "Co ktoś z nas robi, gdy nikogo nie ma w domu?", "Przed czym ktoś z nas ucieka z krzykiem?", "Jaką piosenkę ktoś z nas śpiewa, gdy myśli, że nikt nie słyszy?", "Jakim zwierzęciem jest ktoś z nas zaraz po przebudzeniu?", "Co ktoś z nas potrafi zgubić, trzymając to w ręce?", "Jaki dziwny dźwięk ktoś z nas wydaje, wstając z kanapy?", "Jaki prezent ktoś z nas dostał i oddał dalej?", "O czym ktoś z nas potrafi gadać przez trzy godziny?", "Jaką supermoc ktoś z nas zmarnowałby na głupoty?", "Co ktoś z nas zjadł, choć wcale nie było jadalne?", "Jaki byłby tytuł filmu o życiu kogoś z nas?", "Co ktoś z nas powiedziałby kosmitom na powitanie?", "Czego ktoś z nas szukał, mając to na nosie lub głowie?", "Jaka była najgorsza fryzura w życiu kogoś z nas?", "Co ktoś z nas ukrywa w szufladzie?", "Jakie słowo ktoś z nas zawsze przekręca?", "Co ktoś z nas zrobi, gdy skończy się internet?", "Jaki rekord Guinnessa mógłby pobić ktoś z nas?", "Za co ktoś z nas dostałby mandat od żony, męża albo mamy?", "Co ktoś z nas wrzuca do koszyka, gdy reszta nie patrzy?", "Jakie jedzenie ktoś z nas potrafi przypalić?", "Co ktoś z nas obiecuje sobie od poniedziałku?", "Co ktoś z nas zabrałby z płonącego domu, zanim pomyśli o rodzinie?", "Kogo ktoś z nas udaje najlepiej na rodzinnych imprezach?", "Jaką potrawą byłby ktoś z nas na wigilijnym stole?", "Co ktoś z nas mówi, gdy przegrywa w grę?", "Jaką bajkę ktoś z nas ogląda, choć jest na nią za stary?", "W jakim miejscu ktoś z nas zasnął, choć nie powinien?", "Jaki był najbardziej obciachowy strój kogoś z nas?", "Co ktoś z nas robi w samochodzie, stojąc w korku?", "Jaką karę wymyśliłby ktoś z nas za zjedzenie ostatniego pieroga?", "Co ktoś z nas powie, gdy prezent okaże się skarpetkami?", "Jaką bzdurę wmówiono komuś z nas w dzieciństwie?", "Czego ktoś z nas nie umie, choć się nie przyzna?", "Jakim superbohaterem jest ktoś z nas w kuchni?", "O co ktoś z nas pokłóciłby się nawet ze Świętym Mikołajem?", "Ile razy ktoś z nas wyłącza budzik, zanim wstanie?", "Jaką plotkę o sobie ktoś z nas chętnie by puścił?", "Co powiedziałaby o kimś z nas domowa lodówka?", "Jaki przedmiot w domu ktoś z nas naprawia od lat?", "Gdyby ktoś z nas był memem, jaki miałby napis?"];
 GRY.splice(1,0,["bez","Bez pytań"]);GRY.splice(6,0,["ukl","Układanki"]);
+const ROK=[["OnFlx2Lnr9Q", "That’s Amore", "Dean Martin", 1953], ["gj0Rz-uP4Mk", "Jailhouse Rock", "Elvis Presley", 1957], ["Q3Kvu6Kgp88", "Non, je ne regrette rien", "Édith Piaf", 1960], ["hwZNL7QVJjE", "Stand by Me", "Ben E. King", 1961], ["kVp0BB6J-HI", "Dziwny jest ten świat", "Czesław Niemen", 1967], ["rBrd_3VMC3c", "What a Wonderful World", "Louis Armstrong", 1967], ["A_MjCqQoLLA", "Hey Jude", "The Beatles", 1968], ["qQzdAsjWGPg", "My Way", "Frank Sinatra", 1969], ["E6j5fNWmytI", "Małgośka", "Maryla Rodowicz", 1973], ["fJ9rUzIMcZQ", "Bohemian Rhapsody", "Queen", 1975], ["xFrGuyw1V8s", "Dancing Queen", "ABBA", 1976], ["fNFzfwLM72c", "Stayin’ Alive", "Bee Gees", 1977], ["FTQbiNvZqaY", "Africa", "Toto", 1982], ["qeMFqkcPYcg", "Sweet Dreams", "Eurythmics", 1983], ["PIb6AZdTr-A", "Girls Just Want to Have Fun", "Cyndi Lauper", 1983], ["Lc-26SnSmok", "Mniej niż zero", "Lady Pank", 1983], ["E8gmARGvPlI", "Last Christmas", "Wham!", 1984], ["9jK-NcRmVcw", "The Final Countdown", "Europe", 1986], ["lDK9QqIzhwk", "Livin’ on a Prayer", "Bon Jovi", 1986], ["dQw4w9WgXcQ", "Never Gonna Give You Up", "Rick Astley", 1987], ["hTWKbfoikeg", "Smells Like Teen Spirit", "Nirvana", 1991], ["yXQViqx6GMY", "All I Want for Christmas Is You", "Mariah Carey", 1994], ["gJLIiF15wjQ", "Wannabe", "Spice Girls", 1996], ["_4_p3FM88jA", "Takie tango", "Budka Suflera", 1997], ["C-u5WLJ9Yk4", "...Baby One More Time", "Britney Spears", 1998], ["4fndeDfaWCg", "I Want It That Way", "Backstreet Boys", 1999], ["yrJ_lzYGJdg", "Ściernisco", "Golec uOrkiestra", 2000], ["rYEDA3JcQqw", "Rolling in the Deep", "Adele", 2010], ["8UVNT4wvIGY", "Somebody That I Used to Know", "Gotye", 2011], ["9bZkp7q19f0", "Gangnam Style", "PSY", 2012], ["OPf0YbXqDm0", "Uptown Funk", "Mark Ronson i Bruno Mars", 2014], ["cxtnot8lY4U", "Przez twe oczy zielone", "Akcent", 2014], ["kJQP7kiw5Fk", "Despacito", "Luis Fonsi", 2017], ["JGwWNGJdvx8", "Shape of You", "Ed Sheeran", 2017], ["X2XWBcd5jn0", "Małomiasteczkowy", "Dawid Podsiadło", 2018], ["4NRXx6U8ABQ", "Blinding Lights", "The Weeknd", 2019], ["G7KNmW9a75Y", "Flowers", "Miley Cyrus", 2023]];
+GRY.splice(2,0,["lat","Z którego roku?"]);
 </script><script>{
 const $=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -2578,6 +2581,11 @@ function graj(i,raz){cisza();if(!ac)return;if(ac.resume)ac.resume();const M=MEL[
   M[2].split(' ').forEach(x=>{const[n,d]=x.split('/'),dl=(+d||1)*b;if(n!='-'){const m=/^([A-G])([#b]?)(\d?)$/.exec(n),f=440*Math.pow(2,(NUTY[m[1]]+(m[2]=='#'?1:m[2]=='b'?-1:0)+((m[3]||4)-4)*12-9)/12);
     [[1,.5],[2,.18],[3,.08]].forEach(([h,v])=>{const o=ac.createOscillator(),e=ac.createGain();o.frequency.value=f*h;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+.012);e.gain.exponentialRampToValueAtTime(.001,t+Math.max(.35,dl*1.25));o.connect(e);e.connect(g);o.start(t);o.stop(t+Math.max(.4,dl*1.3))})}t+=dl});
   muz={g,t:raz?0:setTimeout(()=>graj(i,1),(t-t0+1.2)*1000)}}
+function film(q){let f=$('#yt');const m=$('#ytm'),k=H.gid+'/'+H.i;if(!m||!q||!q.yt){if(f)f.remove();return}
+  if(f&&f.dataset.k!=k){f.remove();f=null}
+  if(!f){f=document.createElement('iframe');f.id='yt';f.dataset.k=k;f.title='Teledysk';f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';f.src='https://www.youtube.com/embed/'+q.yt+'?autoplay=1&start=40&rel=0&playsinline=1&iv_load_policy=3';document.body.appendChild(f)}
+  const b=m.getBoundingClientRect();f.style.cssText=`left:${b.left}px;top:${b.top}px;width:${b.width}px;height:${b.height}px`}
+addEventListener('resize',()=>{if(H&&$('#ytm'))film(H.qs[H.i])});
 let RY=[];const liczba=v=>v>=1000&&v<=2100?String(v):v.toLocaleString('pl-PL');
 /* gry obrazkowe */
 const mal=document.createElement('canvas'),EF='"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif';let ostR='';
@@ -2609,10 +2617,11 @@ function losuj(){
   const pam=n=>Array.from({length:n},()=>{const z=mix(RZE),w=z[9],o=mix(z.slice(0,3).concat([w]));return{id:'Z',k:'abcd',pok:1,gr:'Z',q:'Czego NIE było na ekranie?',z:'Zapamiętaj obrazki',uk:z.slice(0,9).map((x,i)=>[x[0],i,.5,.5]),a:o.map(x=>x[1]),ok:[o.indexOf(w)],f:'Tego obrazka nie było.'}});
   const ukl=k=>mix(["🎅","⛄","🦌","🎄","🐿️","🦉","🚂","🏰","🦁","🐧"]).slice(0,k).map(e=>({id:'S',k:'san',gt:'ukl',e,q:'Ułóżcie obrazek na telefonie!',a:[],ok:[]}));
   const mem=k=>Array.from({length:k},()=>({id:'S',k:'san',gt:'mem',e:mix(RZE).slice(0,8).map(x=>x[0]),q:'Znajdźcie wszystkie pary!',a:[],ok:[]}));
+  const lat=n=>naj(ROK.map((_,i)=>'Q-'+i),n).map(id=>{const[yt,t,w,rk]=ROK[+id.slice(2)],o=[rk];for(const d of mix([-13,-9,-6,-4,-3,3,4,6,9,13])){const v=rk+d;if(o.length<4&&v>=1946&&v<=2026&&o.every(x=>Math.abs(x-v)>2))o.push(v)}o.sort((a,b)=>a-b);return{id,k:'abcd',yt,q:`Z którego roku jest „${t}”?`,a:o.map(String),ok:[o.indexOf(rk)],f:`${w}, „${t}”: ${rk} rok.`}});
   const add=(t,o,q)=>R.push({t,o,q}),kat=(p,i,k)=>add(RUNDY[i].t,RUNDY[i].o,zb(p+i,k));
   const oR='Jedna osoba rysuje na telefonie, reszta zgaduje',oK='Pokazujesz bez słów, rodzina zgaduje na głos',oM='Podgłośnijcie telewizor',oS='Klikaj w telefon, kto pierwszy na mecie';
   if(H.gra=='latwy'||H.gra=='trudny')for(let i=0;i<5;i++)kat(H.gra=='trudny'?'T':'',i,5);
-  if(H.gra=='muz'){add('Zgadnij melodię',oM,mel(6));add('Muzyczne pytania','Przeboje i wykonawcy',zb('U',5))}
+  if(H.gra=='muz'){add('Zgadnij melodię',oM,mel(6));add('Z którego roku?','Posłuchajcie i wybierzcie datę',lat(4));add('Muzyczne pytania','Przeboje i wykonawcy',zb('U',4))}
   if(H.gra=='rys')add('Rysowanie',oR,rys(Math.min(8,n*(n<4?2:1))));
   if(H.gra=='kal')add('Kalambury',oK,kal(Math.min(8,n*(n<4?2:1))));
   if(H.gra=='san')for(let i=0;i<3;i++)add('Wyścig sań',oS,san());
@@ -2625,6 +2634,7 @@ function losuj(){
   const oU='Stuknij dwa kawałki, żeby zamienić je miejscami',oP='Kto pierwszy znajdzie wszystkie pary';
   if(H.gra=='ukl'){add('Układanka',oU,ukl(3));add('Memory',oP,mem(2));add('Rozsypanka',fL,lit(4))}
   if(H.gra=='bez'){add('Układanka',oU,ukl(2));if(n>1)add('Kalambury',oK,kal(Math.min(5,n)));add('Memory',oP,mem(1));if(n>1)add('Rysowanie',oR,rys(Math.min(5,n)));add('Wyścig sań',oS,san());add('Rozsypanka',fL,lit(4));add('Układanka na finał',oU,ukl(1))}
+  if(H.gra=='lat')add('Z którego roku?','Posłuchajcie i wybierzcie datę',lat(8));
   if(H.gra=='mix'){add('Trudna rozgrzewka','Pytania z różnych stron',mix([].concat(zb('T0',2),zb('T2',1),zb('T3',2))));add('Wyścig sań',oS,san());add('Zgadnij melodię',oM,mel(4).concat(zb('U',2)));
     if(n>1)add('Rysowanie',oR,rys(Math.min(5,n)));add('Prawda czy fałsz','Tylko dwa przyciski',zb('T1',4));if(n>1)add('Kalambury',oK,kal(Math.min(4,n)));add(RUNDY[4].t,RUNDY[4].o,zb('T4',3));add('Finałowy wyścig',oS,san())}
   return[].concat(...R.map((r,i)=>r.q.map((q,j)=>Object.assign(q,{r:i,n:j,T:r.t,O:r.o,ile:r.q.length,ilr:R.length}))))}
@@ -2665,11 +2675,11 @@ function dalej(){
   H.i++;H.ans={};H.got={};
   if(H.qs[H.i].n==0){H.ph='runda';DZ.start();pokaz();plan()}else wejdz();
 }
-function pytaj(){const q=H.qs[H.i];H.ph='q';H.ans={};H.got={};H.cnt={};H.met=[];RY=[];H.t0=Date.now();H.dur=q.gt?100:({pf:15,rys:70,kal:80,san:22,licz:30,txt:40}[q.k]||(q.mel!=null?30:20))/(F>1&&q.k!='san'?F:1);
+function pytaj(){const q=H.qs[H.i];H.ph='q';H.ans={};H.got={};H.cnt={};H.met=[];RY=[];H.t0=Date.now();H.dur=q.gt?100:({pf:15,rys:70,kal:80,san:22,licz:30,txt:40}[q.k]||(q.mel!=null||q.yt?30:20))/(F>1&&q.k!='san'?F:1);
   if(q.k=='kto'){q.ids=H.pl.map(p=>p.id);q.a=H.pl.map(p=>p.n)}
   if(q.k=='kal'){const o=H.pl.filter(p=>p.id!=q.d);q.ids=o.map(p=>p.id);q.a=o.map(p=>p.n).concat('Nikt nie zgadł')}
   const b=(st.get('byly')||[]).filter(x=>x!=q.id);b.push(q.id);st.set('byly',b.slice(-300));
-  if(q.mel!=null)graj(q.mel);else DZ.pyt();pokaz();clearTimeout(tmr);tmr=setTimeout(odslon,H.dur*1000+500)}
+  if(q.mel!=null)graj(q.mel);else if(!q.yt)DZ.pyt();pokaz();clearTimeout(tmr);tmr=setTimeout(odslon,H.dur*1000+500)}
 function odslon(){if(H.ph!='q')return;const q=H.qs[H.i],pkt1=a=>500+Math.round((1-a.t)*50)*10;H.got={};cisza();
   if(q.k=='kto'){const g=q.a.map((_,i)=>Object.values(H.ans).filter(a=>a.v==i).length),m=Math.max(...g);q.ok=m?g.map((x,i)=>x==m?i:-1).filter(i=>i>=0):[]}
   if(q.k=='san'){const mj=x=>{const m=H.met.indexOf(x);return m<0?99:m};H.kol=H.pl.map(p=>p.id).sort((a,b)=>mj(a)-mj(b)||(H.cnt[b]||0)-(H.cnt[a]||0));H.kol.forEach((x,i)=>{const c=H.cnt[x]||0;H.got[x]=c?Math.round(c/META*70)*10+([300,200,100][i]||0):0})}
@@ -2678,7 +2688,7 @@ function odslon(){if(H.ph!='q')return;const q=H.qs[H.i],pkt1=a=>500+Math.round((
   else if(q.k=='kal'){const a=H.ans[q.d],w=a&&q.ids[a.v];if(w){H.got[w]=pkt1(a);H.got[q.d]=pkt1(a)}}
   else{let tr=0;for(const p of H.pl){const a=H.ans[p.id];if(a&&q.ok.includes(a.v)){tr++;H.got[p.id]=q.k=='kto'?500:pkt1(a)}}
     if(q.k=='rys')H.got[q.d]=Math.round(100*tr/Math.max(1,H.pl.length-1))*10}
-  H.pl.forEach(p=>p.s+=H.got[p.id]||0);if(q.au&&!H.qs[H.i+1])H.qs.forEach(x=>{const p=H.pl.find(y=>y.id==x.au);if(p)p.s+=500});H.ph='odp';DZ.wynik();pokaz();plan()}
+  H.pl.forEach(p=>p.s+=H.got[p.id]||0);if(q.au&&!H.qs[H.i+1])H.qs.forEach(x=>{const p=H.pl.find(y=>y.id==x.au);if(p)p.s+=500});H.ph='odp';if(!q.yt)DZ.wynik();pokaz();plan()}
 function nadaj(){if(!C||!H)return;const q=H.qs[H.i],s={gid:H.gid,ph:H.ph,i:H.i,pl:H.pl,odp:Object.keys(H.ans),pauza:!!H.pauza};
   if(q){s.au=q.au;s.T=q.T;s.O=q.O;s.nr=q.r+1;s.d=q.d;s.k=q.k;s.z=q.pok?q.z:0;s.gt=q.gt;s.e=q.gt?q.e:0;if(q.k=='rys')s.sl=q.a[q.ok[0]];if(q.k=='kal')s.sl=q.sl;
     if(H.ph=='q'||H.ph=='odp'){s.q=q.q;s.a=q.a;s.m=q.m;if(H.ph=='odp'&&q.w!=null)s.w=q.w;s.dur=H.dur}if(H.ph=='odp'){s.ok=q.ok;s.got=H.got}}
@@ -2702,6 +2712,7 @@ function pokaz(){
     else if(q.k=='san'){sr=`<ol class="tor">${H.pl.map(p=>`<li><span>${esc(p.n)}</span><div><i data-s="${p.id}" style="left:${(H.cnt[p.id]||0)/META*100}%">${SANKI(KOL[p.c])}</i></div></li>`).join('')}</ol>`;if(od){ty='Wygrywa '+esc(G(H.kol[0]).n);st1=H.kol.slice(0,3).map((x,i)=>`${i+1}. ${esc(G(x).n)}`).join(', ')}else st1=q.gt=='ukl'?'Im więcej kawałków na miejscu, tym dalej jadą sanie.':q.gt=='mem'?'Każda znaleziona para popycha sanie do mety.':'Klikajcie w duży przycisk na telefonie.'}
     else if(q.k=='licz'){const o=H.pl.filter(p=>H.ans[p.id]).sort((a,b)=>H.got[b.id]-H.got[a.id]);sr=od?`<ol class="odp kto">${o.map(p=>`<li class="${H.got[p.id]>=800?'ok':'zle'}"><b>${liczba(H.ans[p.id].v)}</b><span>${esc(p.n)}</span></li>`).join('')}</ol>`:'<div class="kal"><p>?</p></div>';ty=esc(q.q);if(od)st1='Dokładnie: '+liczba(q.w)+'. Najbliżej dostaje 800, trafienie w punkt 1000.'}
     else if(q.k=='txt'){sr=`<div class="lit">${[...(od?q.w:q.m)].map(x=>`<b>${x}</b>`).join('')}</div>`;if(od){const o=H.pl.filter(p=>H.ans[p.id]).sort((a,b)=>H.ans[a.id].t-H.ans[b.id].t);st1=o.length?'Ułożone przez: '+o.map(p=>esc(p.n)).join(', '):'Nikt nie zdążył.'}}
+    else if(q.yt){sr=`<div class="rys klip"><div id="ytm"></div><ol class="odp">${q.a.map(li).join('')}</ol></div>`;ty=esc(q.q);if(od)st1=esc(q.f)}
     else if(q.gr&&q.gr!='Z'){sr=`<div class="rys"><canvas id="gr" width="700" height="700"></canvas><ol class="odp">${q.a.map(li).join('')}</ol></div>`;ty=esc(q.q);if(od)st1=esc(q.f)}
     else{sr=(q.emo?`<div class="emo">${q.emo}</div>`:'')+(q.mel!=null&&!od?`<div class="fale">${Array.from({length:28},(_,i)=>`<i style="animation-delay:-${(i*37%100)/60}s"></i>`).join('')}</div>`:'')+`<ol class="odp n${q.a.length} ${q.k}">${q.a.map(li).join('')}</ol>`;ty=esc(q.q);if(od)st1=q.k=='kto'?(q.ok.length?'Tak uważa większość. 500 punktów za zgodny głos.':'Nikt nie zagłosował.'):esc(q.f)}
     const graja=H.pl.filter(p=>p.id!=q.d&&p.id!=q.au);
@@ -2711,8 +2722,8 @@ function pokaz(){
   if(H.ph=='tab'||H.ph=='koniec'){const r=rank(H.pl),mx=Math.max(1,r[0].s),w=r.filter(p=>p.s==r[0].s).map(p=>p.n);
     h=`<main class="tab"><h1>${H.ph=='tab'?'Wyniki po rundzie '+(q.r+1):r[0].s?(w.length>1?'Remis: ':'Wygrywa ')+esc(w.join(' i ')):'Koniec gry'}</h1><ol>${r.map(p=>`<li><b>${miejsce(r,p)}</b>${bomb(p)}<span>${esc(p.n)}</span><div><i style="width:${p.s/mx*100}%;background:${KOL[p.c]}"></i></div><strong>${pkt(p.s)}</strong></li>`).join('')}</ol>${H.ph=='koniec'?`<p class="pod">${esc(H.pl[0].n)} może wybrać następną grę na telefonie.</p>`:''}</main>`}
   document.body.className=(/lobby|runda/.test(H.ph)||H.ph=='kto'&&!q.pok)?'tv':'tv gra';
-  app.innerHTML=h;maluj();
-  if(H.ph=='q'){let last=99;const f=()=>{const s=Math.max(0,Math.ceil(H.dur-(Date.now()-H.t0)/1000)),e=$('#sek');if(e)e.textContent=s;if(s<=5&&s<last&&s>0&&last!=99&&q.mel==null)DZ.tik();last=s};f();sek=setInterval(f,200)}
+  app.innerHTML=h;maluj();film(q);
+  if(H.ph=='q'){let last=99;const f=()=>{const s=Math.max(0,Math.ceil(H.dur-(Date.now()-H.t0)/1000)),e=$('#sek');if(e)e.textContent=s;if(s<=5&&s<last&&s>0&&last!=99&&q.mel==null&&!q.yt)DZ.tik();last=s};f();sek=setInterval(f,200)}
 }
 addEventListener('keydown',e=>{if(H&&(e.key=='Enter'||e.key==' ')){e.preventDefault();dalej()}});
 addEventListener('click',()=>{if(H&&H.ph!='q'&&H.gotowe)dalej();if(H)H.gotowe=true});
